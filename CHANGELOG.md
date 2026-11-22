@@ -2,6 +2,11 @@
 
 Najnowsze zmiany są na górze. Data wersji jest też widoczna na stronie (blok „Kontakt i zgłoszenia”) i na okładce PDF.
 
+## 22.11.2026 – usunięta adnotacja przy wysokościomierzu
+
+- PL024-0029 („Zmiana nastawienia w wysokościomierzu wartości ciśnienia na większą spowoduje…”): usunięta adnotacja w quizie i w bloku „Wiedza o balonie”. Zostaje sama odpowiedź z klucza ULC: „Wskazanie mniejszej wysokości”.
+- Adnotację mają teraz 23 pytania z bazy ULC.
+
 ## 19.11.2026 – poprawki zapisu pytań ULC
 
 Treść wszystkich 903 pytań została porównana z plikiem ULC `bpl.pdf`. Numery pytań, kolejność odpowiedzi (klucz) i treść zgadzają się z plikiem. Poprawiony został tylko zapis – w 843 polach (pytaniach lub odpowiedziach) w 362 pytaniach.

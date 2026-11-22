@@ -114,7 +114,7 @@ Gdy klucz różni się od obecnych przepisów lub od fizyki, zobaczysz żółtą
 - w quizie – pod odpowiedzią, po jej zaznaczeniu,
 - w kompendium – pod fragmentem tekstu.
 
-Przykład: przy wysokościomierzu klucz ULC podaje „wskazanie mniejszej wysokości” po zwiększeniu nastawy ciśnienia, a adnotacja wyjaśnia, że fizycznie jest odwrotnie. **Na egzaminie zaznacz odpowiedź z klucza, w locie kieruj się adnotacją.**
+Przykład: klucz ULC definiuje lot nocny jako lot między zachodem a wschodem słońca, a adnotacja wyjaśnia, że według obecnych przepisów noc trwa od końca zmierzchu cywilnego do początku świtu cywilnego. **Na egzaminie zaznacz odpowiedź z klucza, w locie kieruj się adnotacją.**
 
 ## 9. Postępy i wyniki
 
