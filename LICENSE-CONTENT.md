@@ -1,6 +1,6 @@
 # Licencja treści – CC BY-NC-SA 4.0
 
-Treść kompendium (teksty w `src/blocks/`, pytania kontrolne w `data/own.json`, adnotacje do pytań ULC oraz wygenerowane z nich strona i PDF w `docs/`) © 2026 Mateusz Korona, udostępniona na licencji **Creative Commons Uznanie autorstwa – Użycie niekomercyjne – Na tych samych warunkach 4.0 Międzynarodowe** (CC BY-NC-SA 4.0).
+Treść kompendium (teksty w `src/blocks/`, adnotacje do pytań ULC oraz wygenerowane z nich strona i PDF w `docs/`) © 2026 Mateusz Korona, udostępniona na licencji **Creative Commons Uznanie autorstwa – Użycie niekomercyjne – Na tych samych warunkach 4.0 Międzynarodowe** (CC BY-NC-SA 4.0).
 
 Krótko: możesz kopiować, rozpowszechniać i przerabiać kompendium, jeśli podasz autora i link do licencji, nie używasz go komercyjnie, a swoje zmiany udostępniasz na tej samej licencji. Wiążący jest pełny tekst licencji poniżej (oryginał: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode, polskie streszczenie: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pl).
 

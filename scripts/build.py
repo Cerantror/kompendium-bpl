@@ -26,14 +26,11 @@ def build_page():
     blocks = ''.join(io.open(os.path.join(bdir, f), encoding='utf-8').read() for f in sorted(os.listdir(bdir)) if f.endswith('.html'))
     blocks = blocks.replace('<section class="block" id="start"', '<section class="block on" id="start"', 1)
     body = body.replace('{{BLOCKS}}', blocks).replace('{{WERSJA}}', version)
-    own = json.load(open(P('data', 'own.json'), encoding='utf-8'))
     bank = json.load(open(P('data', 'bank.json'), encoding='utf-8'))
     refs = json.load(open(P('build', 'refs.json')))
-    for i, q in enumerate(own):
-        q['r'] = refs['K%d' % (i + 1)]
     for q in bank:
         q['r'] = refs[q['id']]
-    data = json.dumps({'own': own, 'bank': bank}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    data = json.dumps({'bank': bank}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     html = head + body
     scripts = '<script type="application/json" id="qdata">' + data + '</script>\n<script>\n' + js + '</script>\n'
 
@@ -41,7 +38,7 @@ def build_page():
     bad = [i for i in ids if not re.fullmatch(r'[A-Za-z0-9-]+', i)]
     dup = sorted({i for i in ids if ids.count(i) > 1})
     missing = sorted(h for h in set(re.findall(r'href="#([^"]+)"', html)) if h not in ids)
-    print('Strona: %d KB | pytania ULC: %d | kontrolne: %d' % (len((html + scripts).encode()) // 1024, len(bank), len(own)))
+    print('Strona: %d KB | pytania ULC: %d' % (len((html + scripts).encode()) // 1024, len(bank)))
     if bad or dup or missing:
         raise SystemExit('Błędy w HTML – niepoprawne id: %s | powtórzone id: %s | brakujące kotwice: %s' % (bad, dup, missing))
 
@@ -51,7 +48,7 @@ def build_page():
     full = ('<!doctype html>\n<html lang="pl">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1">\n' + title + '\n'
             '<meta name="description" content="Kompendium do egzaminu teoretycznego BPL w ULC: wiedza z 9 przedmiotów, '
-            'pytania kontrolne i pełna baza pytań ULC z quizem i egzaminem próbnym.">\n'
+            'pełna baza pytań ULC z quizem i egzaminem próbnym.">\n'
             + rest.strip() + '\n</head>\n<body>\n' + body.strip() + '\n' + scripts + '</body>\n</html>\n')
     os.makedirs(P('docs'), exist_ok=True)
     io.open(P('docs', 'index.html'), 'w', encoding='utf-8').write(full)

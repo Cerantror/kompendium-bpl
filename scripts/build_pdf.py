@@ -11,9 +11,9 @@ from pypdf import PdfReader
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
-# kolejność rozdziałów w PDF (bloki z src/blocks, dodatki A i B z pdf/transform.js, kontakt na końcu)
+# kolejność rozdziałów w PDF (bloki z src/blocks, dodatek z bazą ULC z pdf/transform.js, kontakt na końcu)
 ORDER = ['start', 'prawo', 'czlowiek', 'meteo', 'lacznosc', 'zasady', 'procedury', 'planowanie', 'wiedza',
-         'nawigacja', 'sp-bfn', 'liczby', 'dodatek-a', 'dodatek-b', 'kontakt']
+         'nawigacja', 'sp-bfn', 'liczby', 'dodatek-a', 'kontakt']
 
 
 def render(out, pages=None):

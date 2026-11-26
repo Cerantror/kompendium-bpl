@@ -13,13 +13,10 @@ function el(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var k
 
 /* ---------- data ---------- */
 var DATA=JSON.parse($('#qdata').textContent);
-var OWN=DATA.own.map(function(x,i){x.s='own';x.id='K'+(i+1);return x});
-DATA.bank.forEach(function(q){q.s='ulc'});
-var ALLQ=OWN.concat(DATA.bank);
+var ALLQ=DATA.bank;
 var QBYID={};ALLQ.forEach(function(q){QBYID[q.id]=q});
 var CONTACT='korona.mateusz@gmail.com';
 function reportHref(q){var sub='[Kompendium BPL] Pytanie '+q.id;var body='Pytanie '+q.id+': '+q.q+'\n\nCo jest nie tak:\n\n\nŹródło poprawnej informacji (przepis, instrukcja, strona):\n';return 'mailto:'+CONTACT+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
-var QBYID={};ALLQ.forEach(function(q){QBYID[q.id]=q});
 var blocks=$$('.block');var BLOCK={};blocks.forEach(function(b){BLOCK[b.id]=b});
 var ORDER=blocks.map(function(b){return b.id});
 var SUBJECTS=['prawo','czlowiek','meteo','lacznosc','zasady','procedury','planowanie','wiedza','nawigacja'];
@@ -31,7 +28,7 @@ var EXAMS={
   wszystko:{n:120,t:275,parts:{prawo:20,czlowiek:10,meteo:20,lacznosc:10,nawigacja:20,zasady:10,procedury:10,planowanie:10,wiedza:10},label:'Pełny egzamin – wszystkie przedmioty'}
 };
 function titleOf(id){return BLOCK[id]?BLOCK[id].getAttribute('data-short'):(EXAMS[id]&&EXAMS[id].label)||id}
-function countQ(b,src){return ALLQ.filter(function(q){return q.b===b&&(src==='all'||q.s===src)}).length}
+function countQ(b){return ALLQ.filter(function(q){return q.b===b}).length}
 
 /* ---------- nav ---------- */
 var nav=$('#nav');
@@ -63,7 +60,7 @@ function refreshNav(){
     var id=a.getAttribute('data-id');
     a.classList.toggle('done',done.indexOf(id)>=0);
     var bd=$('[data-badge="'+id+'"]',nav);var b=bestFor(id);
-    if(b&&SUBJECTS.concat(['start']).indexOf(id)>=0){bd.textContent=b.v+'%';bd.className='n-badge '+(b.v>=75?'ok':'bad');bd.title='Najlepszy wynik ('+b.k+')'}else{bd.textContent='';bd.className='n-badge'}
+    if(b&&SUBJECTS.indexOf(id)>=0){bd.textContent=b.v+'%';bd.className='n-badge '+(b.v>=75?'ok':'bad');bd.title='Najlepszy wynik ('+b.k+')'}else{bd.textContent='';bd.className='n-badge'}
   });
   var total=ORDER.filter(function(id){return id!=='quiz'&&id!=='kontakt'}).length;
   var n=done.filter(function(id){return ORDER.indexOf(id)>=0&&id!=='quiz'&&id!=='kontakt'}).length;
@@ -89,11 +86,11 @@ blocks.forEach(function(b){
   }
   var f=el('footer',{'class':'block-foot'});
   var html='';
-  var nOwn=countQ(b.id,'own'),nUlc=countQ(b.id,'ulc');
-  if(nOwn||nUlc){
-    html+='<div class="practice"><p>Sprawdź się z tego bloku</p>';
-    if(nOwn)html+='<button class="btn primary" type="button" data-go="learn" data-src="own" data-b="'+b.id+'">Pytania kontrolne ('+nOwn+')</button>';
-    if(nUlc)html+='<button class="btn" type="button" data-go="learn" data-src="ulc" data-b="'+b.id+'">Baza ULC – 20 losowych</button>';
+  var nUlc=countQ(b.id);
+  if(nUlc){
+    html+='<div class="practice"><p>Sprawdź się z tego bloku – pytania z bazy ULC</p>';
+    html+='<button class="btn primary" type="button" data-go="learn" data-n="20" data-b="'+b.id+'">20 losowych pytań</button>';
+    html+='<button class="btn" type="button" data-go="learn" data-n="all" data-b="'+b.id+'">Wszystkie pytania ('+nUlc+')</button>';
     if(EXAMS[b.id])html+='<button class="btn" type="button" data-go="exam" data-b="'+b.id+'">Egzamin próbny ('+EXAMS[b.id].n+' pyt. · '+EXAMS[b.id].t+' min)</button>';
     html+='</div>';
   }
@@ -109,7 +106,7 @@ document.addEventListener('click',function(e){
   var g=e.target.closest('[data-go]');
   if(g){var b=g.getAttribute('data-b');
     if(g.getAttribute('data-go')==='exam')startExam(b);
-    else{var src=g.getAttribute('data-src');startLearn({b:b,src:src,count:src==='own'?'all':'20',onlyWrong:false})}
+    else startLearn({b:b,count:g.getAttribute('data-n'),onlyWrong:false});
     go('quiz',true);
   }
 });
@@ -140,7 +137,7 @@ var INDEX=[];
 blocks.forEach(function(b){
   if(b.id==='quiz')return;
   $$('h3,h4,p,li,td,summary,figcaption',b).forEach(function(n){
-    if(n.closest('.block-foot,.toc,.src'))return;
+    if(n.closest('.block-foot,.toc'))return;
     var t=n.textContent.replace(/\s+/g,' ').trim();if(t.length<3)return;
     INDEX.push({b:b.id,n:n,t:t,k:norm(t),h:/^H[34]$/.test(n.tagName)});
   });
@@ -216,20 +213,22 @@ linkGroup(SPEED);PAIRS.forEach(function(g){linkGroup(g)});
 /* ---------- quiz ---------- */
 var app=$('#quizApp');
 var Q=null; /* session */
-var setup=store.get('setup',{mode:'learn',b:'all',src:'all',count:'20',onlyWrong:false,exam:'prawo'});
+var setup=store.get('setup',{mode:'learn',b:'all',count:'20',onlyWrong:false,exam:'prawo'});
 if(setup.mode!=='learn'&&setup.mode!=='exam')setup.mode='learn';
+/* porządek po starszych wersjach: nie ma już pytań kontrolnych (numery K…) ani wyboru źródła pytań */
+delete setup.src;if(setup.b!=='all'&&SUBJECTS.indexOf(setup.b)<0)setup.b='all';
+(function(){var w=store.get('wrong',[]);var k=w.filter(function(id){return QBYID[id]});if(k.length!==w.length)store.set('wrong',k)})();
 function pool(opt){
   var wrong=store.get('wrong',[]);
   return ALLQ.filter(function(q){
     if(opt.b!=='all'&&q.b!==opt.b)return false;
-    if(opt.src!=='all'&&q.s!==opt.src)return false;
     if(opt.onlyWrong&&wrong.indexOf(q.id)<0)return false;
     return true;
   });
 }
 function mkItem(q){var order=shuffle(q.a.map(function(_,i){return i}));return {q:q,order:order,pick:null}}
 function startLearn(opt){
-  setup.mode='learn';['b','src','count','onlyWrong'].forEach(function(k){if(opt[k]!==undefined)setup[k]=opt[k]});store.set('setup',setup);
+  setup.mode='learn';['b','count','onlyWrong'].forEach(function(k){if(opt[k]!==undefined)setup[k]=opt[k]});store.set('setup',setup);
   var p=shuffle(pool(setup));var n=setup.count==='all'?p.length:Math.min(p.length,+setup.count);
   if(!n){renderSetup('Brak pytań dla wybranych ustawień.');return}
   Q={mode:'learn',key:setup.b,items:p.slice(0,n).map(mkItem),i:0,answered:false};
@@ -250,7 +249,7 @@ function tickOnce(){
   if(left<=0){clearInterval(timerId);finish()}
 }
 function tick(){clearInterval(timerId);tickOnce();timerId=setInterval(tickOnce,500)}
-function srcTag(q){return q.s==='own'?'<span class="qz-src">kontrolne</span>':'<span class="qz-src">ULC '+esc(q.id)+'</span>'}
+function srcTag(q){return '<span class="qz-src">'+esc(q.id)+'</span>'}
 function renderQ(){
   var it=Q.items[Q.i],q=it.q,N=Q.items.length;
   var html='<div class="qz-card"><div class="qz-top"><span>Pytanie <b>'+(Q.i+1)+'</b> / '+N+' · '+esc(titleOf(q.b))+' '+srcTag(q)+'</span>'+(Q.mode==='exam'?'<span>Pozostało <span class="qz-timer" id="qzTimer">–</span></span>':'')+'</div>';
@@ -265,7 +264,7 @@ function renderQ(){
   html+='</div>';
   if(Q.mode==='learn'&&it.pick!==null){
     var ok=it.pick===0;
-    html+='<div class="qz-fb '+(ok?'ok':'bad')+'" aria-live="polite"><b>'+(ok?'Dobrze.':'Niestety nie.')+'</b>'+(ok?'':'Poprawna odpowiedź: '+esc(q.a[0])+'. ')+(q.e?esc(q.e):'')+'</div>';
+    html+='<div class="qz-fb '+(ok?'ok':'bad')+'" aria-live="polite"><b>'+(ok?'Dobrze.':'Niestety nie.')+'</b>'+(ok?'':'Poprawna odpowiedź: '+esc(q.a[0]))+'</div>';
     if(q.adn)html+='<div class="qz-old"><b>Adnotacja: </b>'+esc(q.adn)+'</div>';
     if(!ok&&q.r)html+='<div class="qz-ref"><button class="btn" type="button" data-ref="'+esc(q.id)+'">Zobacz wyjaśnienie w kompendium →</button><span class="small">Wrócisz do tego pytania jednym kliknięciem.</span></div>';
     html+='<p class="qz-rep"><a href="'+esc(reportHref(q))+'">Zgłoś problem z tym pytaniem</a></p>';
@@ -324,43 +323,42 @@ function finish(){
   var wrongItems=Q.items.filter(function(x){return x.pick!==0});
   html+='<div class="qz-actions" style="justify-content:flex-start">'+(wrongItems.length?'<button class="btn primary" type="button" data-qa="retry">Powtórz błędne ('+wrongItems.length+')</button>':'')+'<button class="btn" type="button" data-qa="new">Nowy zestaw</button>'+(BLOCK[Q.key]?'<a class="btn ghost" href="#'+Q.key+'">Wróć do bloku</a>':'')+'</div>';
   if(wrongItems.length){
-    html+='<div class="qz-review"><h4>Do powtórki</h4>'+wrongItems.map(function(x){var q=x.q;return '<div class="item"><p><b>'+esc(q.q)+'</b> '+srcTag(q)+'</p>'+(x.pick!==null?'<p class="yours">Twoja odpowiedź: '+esc(q.a[x.pick])+'</p>':'<p class="yours">Brak odpowiedzi</p>')+'<p class="corr">Poprawna: '+esc(q.a[0])+'</p>'+(q.e?'<p class="small">'+esc(q.e)+'</p>':'')+(q.adn?'<p class="small qz-old"><b>Adnotacja:</b> '+esc(q.adn)+'</p>':'')+'<p class="qz-item-act">'+(q.r?'<button class="btn" type="button" data-ref="'+esc(q.id)+'">Zobacz wyjaśnienie →</button>':'')+'<a class="qz-rep" href="'+esc(reportHref(q))+'">Zgłoś problem z pytaniem</a></p></div>'}).join('')+'</div>';
+    html+='<div class="qz-review"><h4>Do powtórki</h4>'+wrongItems.map(function(x){var q=x.q;return '<div class="item"><p><b>'+esc(q.q)+'</b> '+srcTag(q)+'</p>'+(x.pick!==null?'<p class="yours">Twoja odpowiedź: '+esc(q.a[x.pick])+'</p>':'<p class="yours">Brak odpowiedzi</p>')+'<p class="corr">Poprawna: '+esc(q.a[0])+'</p>'+(q.adn?'<p class="small qz-old"><b>Adnotacja:</b> '+esc(q.adn)+'</p>':'')+'<p class="qz-item-act">'+(q.r?'<button class="btn" type="button" data-ref="'+esc(q.id)+'">Zobacz wyjaśnienie →</button>':'')+'<a class="qz-rep" href="'+esc(reportHref(q))+'">Zgłoś problem z pytaniem</a></p></div>'}).join('')+'</div>';
   }
   html+='</div>';
   app.innerHTML=html;app.scrollIntoView({block:'start'});
 }
 function opts(list,sel){return list.map(function(o){return '<option value="'+o[0]+'"'+(String(o[0])===String(sel)?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')}
 function renderSetup(msg){
-  var blockOpts=[['all','Wszystkie bloki']].concat(['start'].concat(SUBJECTS).map(function(b){return [b,titleOf(b)]}));
+  var blockOpts=[['all','Wszystkie bloki']].concat(SUBJECTS.map(function(b){return [b,titleOf(b)]}));
   var examOpts=SUBJECTS.map(function(b){return [b,titleOf(b)+' – '+EXAMS[b].n+' pyt. / '+EXAMS[b].t+' min']}).concat([['balonowe','Przedmioty balonowe łącznie – 40 pyt. / 80 min'],['wszystko','Pełny egzamin – 120 pyt. / 275 min']]);
   var wrong=store.get('wrong',[]);
   var html='<div class="qz-set">';
   if(msg)html+='<p class="qz-info" style="color:var(--bad)">'+esc(msg)+'</p>';
-  html+='<div class="qz-modes"><button type="button" data-mode="learn" aria-pressed="'+(setup.mode==='learn')+'"><b>Nauka</b><span>Od razu widzisz poprawną odpowiedź i wyjaśnienie.</span></button><button type="button" data-mode="exam" aria-pressed="'+(setup.mode==='exam')+'"><b>Egzamin próbny</b><span>Liczba pytań i czas jak w ULC, wynik na końcu.</span></button></div>';
+  html+='<div class="qz-modes"><button type="button" data-mode="learn" aria-pressed="'+(setup.mode==='learn')+'"><b>Nauka</b><span>Od razu widzisz poprawną odpowiedź i odnośnik do wyjaśnienia.</span></button><button type="button" data-mode="exam" aria-pressed="'+(setup.mode==='exam')+'"><b>Egzamin próbny</b><span>Liczba pytań i czas jak w ULC, wynik na końcu.</span></button></div>';
   if(setup.mode==='learn'){
     html+='<div class="qz-row"><label for="qs-b">Blok<select id="qs-b">'+opts(blockOpts,setup.b)+'</select></label>';
-    html+='<label for="qs-src">Źródło pytań<select id="qs-src">'+opts([['all','Kontrolne + baza ULC'],['own','Pytania kontrolne (z wyjaśnieniem)'],['ulc','Baza przykładowych pytań ULC (2025)']],setup.src)+'</select></label>';
     html+='<label for="qs-n">Liczba pytań<select id="qs-n">'+opts([['10','10'],['20','20'],['40','40'],['all','Wszystkie']],setup.count)+'</select></label></div>';
     html+='<div class="qz-row">';
     html+='<label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)" for="qs-w"><input id="qs-w" type="checkbox"'+(setup.onlyWrong?' checked':'')+(wrong.length?'':' disabled')+'> Tylko pytania, w których się pomyliłem ('+wrong.length+')</label></div>';
     html+='<p class="qz-info" id="qs-info"></p><div><button class="btn primary" type="button" id="qs-go">Zacznij</button></div>';
   }else{
     html+='<div class="qz-row"><label for="qs-e">Egzamin<select id="qs-e">'+opts(examOpts,setup.exam)+'</select></label></div>';
-    html+='<p class="qz-info">Pytania losowane z obu źródeł; poprawna jest zawsze odpowiedź z klucza ULC. Próg 75% w każdym przedmiocie. Czas biegnie od startu; po upływie egzamin kończy się sam.</p><div><button class="btn primary" type="button" id="qs-go">Rozpocznij egzamin próbny</button></div>';
+    html+='<p class="qz-info">Pytania losowane z bazy ULC; poprawna jest zawsze odpowiedź z klucza. Próg 75% w każdym przedmiocie. Czas biegnie od startu; po upływie egzamin kończy się sam.</p><div><button class="btn primary" type="button" id="qs-go">Rozpocznij egzamin próbny</button></div>';
   }
   html+='</div>';
   var res=store.get('res',{});var rows=SUBJECTS.map(function(b){var e=res['exam:'+b],l=res['learn:'+b];if(!e&&!l)return '';return '<div><span>'+esc(titleOf(b))+'</span><b style="color:var(--'+((e||l).best>=75?'ok':'bad')+')">'+(e?'egz. '+e.best+'%':'nauka '+l.best+'%')+'</b></div>'}).join('');
   if(rows)html+='<h3 style="font-size:20px;margin-top:26px">Twoje najlepsze wyniki</h3><div class="hist">'+rows+'</div><p class="small">Wyniki zapisuje tylko ta przeglądarka.</p>';
   app.innerHTML=html;
-  var upd=function(){var i=$('#qs-info');if(!i)return;var o={b:$('#qs-b').value,src:$('#qs-src').value,onlyWrong:$('#qs-w').checked};
-    $$('#qs-b option').forEach(function(op){var v=op.value;var n=pool({b:v,src:o.src,onlyWrong:o.onlyWrong}).length;op.textContent=(v==='all'?'Wszystkie bloki':titleOf(v))+' ('+n+')';op.disabled=!n&&v!==o.b});
+  var upd=function(){var i=$('#qs-info');if(!i)return;var o={b:$('#qs-b').value,onlyWrong:$('#qs-w').checked};
+    $$('#qs-b option').forEach(function(op){var v=op.value;var n=pool({b:v,onlyWrong:o.onlyWrong}).length;op.textContent=(v==='all'?'Wszystkie bloki':titleOf(v))+' ('+n+')';op.disabled=!n&&v!==o.b});
     i.textContent='Dostępnych pytań: '+pool(o).length+'.'};
-  if(setup.mode==='learn'){['qs-b','qs-src','qs-w'].forEach(function(id){$('#'+id).addEventListener('change',upd)});upd()}
+  if(setup.mode==='learn'){['qs-b','qs-w'].forEach(function(id){$('#'+id).addEventListener('change',upd)});upd()}
 }
 app.addEventListener('click',function(e){
   var m=e.target.closest('[data-mode]');if(m){setup.mode=m.getAttribute('data-mode');store.set('setup',setup);renderSetup();return}
   if(e.target.id==='qs-go'){
-    if(setup.mode==='learn')startLearn({b:$('#qs-b').value,src:$('#qs-src').value,count:$('#qs-n').value,onlyWrong:$('#qs-w').checked});
+    if(setup.mode==='learn')startLearn({b:$('#qs-b').value,count:$('#qs-n').value,onlyWrong:$('#qs-w').checked});
     else startExam($('#qs-e').value);
   }
 });

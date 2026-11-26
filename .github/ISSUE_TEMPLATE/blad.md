@@ -4,7 +4,7 @@ about: Błędna informacja, zła odpowiedź, odnośnik do niewłaściwego fragme
 labels: bug
 ---
 
-**Gdzie** (blok i fragment tekstu albo numer pytania, np. PL050-0031 lub „pytanie kontrolne o …”):
+**Gdzie** (blok i fragment tekstu albo numer pytania, np. PL050-0031):
 
 
 **Co jest nie tak:**

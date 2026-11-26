@@ -2,6 +2,17 @@
 
 Najnowsze zmiany są na górze. Data wersji jest też widoczna na stronie (blok „Kontakt i zgłoszenia”) i na okładce PDF.
 
+## 27.11.2026 – tylko pytania z bazy ULC
+
+- Usunięte pytania kontrolne (116 pytań napisanych do kompendium, numery K1–K116). Quiz, egzamin próbny i przyciski pod blokami losują teraz wyłącznie z 903 pytań bazy ULC.
+- **Egzamin próbny** składa się tylko z pytań ULC – wcześniej dolosowywał też pytania kontrolne.
+- **Pod każdym blokiem z przedmiotu egzaminu**, zamiast pytań kontrolnych: „20 losowych pytań” i „Wszystkie pytania (N)” z bazy ULC z tego przedmiotu oraz „Egzamin próbny”.
+- Z ustawień quizu zniknęło pole „Źródło pytań”.
+- Bloki bez pytań w bazie ULC („Licencja BPL”, „Praktyka: balon SP-BFN”, „Ściągawka liczb”) nie mają przycisków z pytaniami.
+- PDF: jeden dodatek – baza pytań ULC z odpowiedziami (bez dodatku z pytaniami kontrolnymi).
+- Usunięty plik `data/own.json`.
+- **Postępy:** wyniki, powtórzone bloki i zaznaczenia na checklistach zostają. Z listy „pytań, w których się pomyliłem” znikają tylko usunięte pytania kontrolne.
+
 ## 22.11.2026 – usunięta adnotacja przy wysokościomierzu
 
 - PL024-0029 („Zmiana nastawienia w wysokościomierzu wartości ciśnienia na większą spowoduje…”): usunięta adnotacja w quizie i w bloku „Wiedza o balonie”. Zostaje sama odpowiedź z klucza ULC: „Wskazanie mniejszej wysokości”.

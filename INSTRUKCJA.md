@@ -50,27 +50,26 @@ Kompendium ma 12 bloków: drogę do licencji BPL, 9 przedmiotów egzaminu ULC, p
 - **Spis „W tym bloku”** pod tytułem – skróty do podrozdziałów.
 - **Ramki** wyróżniają najważniejsze zasady, wzory i przykłady, a ramki „SP-BFN” – to, co dotyczy balonu szkolnego.
 - **„Z bazy ULC – do zapamiętania”** na końcu bloku – fakty, o które pytają pytania z bazy ULC, a które nie mieszczą się w głównym tekście.
-- **Na dole bloku**:
-  - *Pytania kontrolne (N)* – wszystkie pytania kontrolne z tego bloku, z wyjaśnieniami,
-  - *Baza ULC – 20 losowych* – 20 pytań z bazy ULC z tego przedmiotu,
+- **Na dole bloku** (w 9 przedmiotach egzaminu; pytania są tylko z bazy ULC):
+  - *20 losowych pytań* – 20 pytań z bazy ULC z tego przedmiotu,
+  - *Wszystkie pytania (N)* – cała baza ULC z tego przedmiotu,
   - *Egzamin próbny* – test na czas jak w ULC,
   - *Oznacz blok jako powtórzony* – zaznacza blok w menu (kliknij ponownie, żeby odznaczyć).
 
 ## 5. Quiz – tryb nauki
 
-Wejdź w **Sprawdź się → Quiz i egzamin próbny** i wybierz **Nauka**. Ustawiasz:
+Wejdź w **Sprawdź się → Quiz i egzamin próbny** i wybierz **Nauka**. Wszystkie pytania pochodzą z bazy ULC. Ustawiasz:
 
 | Opcja | Co robi |
 | --- | --- |
 | **Blok** | jeden przedmiot albo wszystkie; w nawiasie liczba dostępnych pytań |
-| **Źródło pytań** | pytania kontrolne (z wyjaśnieniem), baza ULC albo oba źródła |
 | **Liczba pytań** | 10, 20, 40 albo wszystkie |
 | **Tylko pytania, w których się pomyliłem** | losuje tylko z pytań, na które ostatnio odpowiedziałeś źle |
 
 Po kliknięciu **Zacznij**:
 
 - odpowiedzi są za każdym razem w innej kolejności – ucz się treści, a nie litery,
-- po wyborze od razu widzisz, czy dobrze, poprawną odpowiedź i wyjaśnienie (przy pytaniach kontrolnych),
+- po wyborze od razu widzisz, czy dobrze, i poprawną odpowiedź z klucza ULC,
 - przy złej odpowiedzi pojawia się przycisk **Zobacz wyjaśnienie w kompendium →** (zob. punkt 7),
 - **Następne** przechodzi dalej, **Przerwij** wraca do ustawień.
 
@@ -88,7 +87,7 @@ Wybierz **Egzamin próbny** i rodzaj egzaminu:
 
 Jak to działa:
 
-- pytania losują się z obu źródeł, a odpowiedzi nie są pokazywane w trakcie,
+- pytania losują się tylko z bazy ULC, a odpowiedzi nie są pokazywane w trakcie,
 - między pytaniami chodzisz przyciskami **Wstecz** / **Dalej** i możesz zmieniać odpowiedzi,
 - zegar odlicza czas od startu; gdy czas minie, egzamin kończy się sam,
 - **Zakończ i oceń** kończy wcześniej.
@@ -97,7 +96,7 @@ Zaliczenie: **75% w każdym przedmiocie**, tak jak w ULC. Przy egzaminie z kilku
 
 ## 7. Wyjaśnienie w kompendium i powrót do testu
 
-Każde z 1019 pytań (903 z bazy ULC i 116 kontrolnych) jest połączone z fragmentem kompendium, który na nie odpowiada.
+Każde z 903 pytań jest połączone z fragmentem kompendium, który na nie odpowiada.
 
 1. Po złej odpowiedzi (albo na liście pomyłek po teście) kliknij **Zobacz wyjaśnienie w kompendium →**.
 2. Kompendium otworzy właściwy blok i podświetli fragment.
@@ -143,7 +142,7 @@ Checklisty w kompendium są pomocą do nauki – w locie obowiązuje instrukcja 
 
 ## 12. Wersja PDF i baza pytań w arkuszu
 
-- [`docs/Kompendium-BPL.pdf`](docs/Kompendium-BPL.pdf) – do druku albo czytania na tablecie: okładka ze spisem treści, wszystkie bloki, kalkulatory jako przykłady obliczeń, a w dodatkach wszystkie pytania kontrolne i cała baza ULC z zaznaczoną poprawną odpowiedzią i adnotacjami.
+- [`docs/Kompendium-BPL.pdf`](docs/Kompendium-BPL.pdf) – do druku albo czytania na tablecie: okładka ze spisem treści, wszystkie bloki, kalkulatory jako przykłady obliczeń, a w dodatku cała baza ULC z zaznaczoną poprawną odpowiedzią i adnotacjami.
 - [`docs/baza-pytan-ulc-2025.csv`](docs/baza-pytan-ulc-2025.csv) – baza ULC do otwarcia w Excelu, Numbers albo Arkuszach Google (separator `;`, kodowanie UTF-8). Kolumny: numer, przedmiot, pytanie, odpowiedź poprawna, trzy pozostałe odpowiedzi i adnotacja.
 
 ## 13. Jak zgłosić błąd
@@ -157,7 +156,7 @@ Najbardziej pomaga zgłoszenie z numerem pytania (np. `PL050-0031`) albo nazwą 
 ## 14. Plan nauki – propozycja
 
 1. Przeczytaj blok *Licencja BPL* – jak wygląda egzamin i ile ma pytań.
-2. Ucz się przedmiot po przedmiocie: przeczytaj blok, potem jego **pytania kontrolne**, potem **20 losowych z bazy ULC**.
+2. Ucz się przedmiot po przedmiocie: przeczytaj blok, potem zrób **20 losowych pytań** z tego bloku, a przed egzaminem – **wszystkie pytania** z przedmiotu.
 3. Przy każdej pomyłce wejdź w **wyjaśnienie w kompendium** i wróć do testu.
 4. Po bloku kliknij **Oznacz blok jako powtórzony**.
 5. Co kilka dni zrób test z opcją **Tylko pytania, w których się pomyliłem**, aż lista będzie pusta.

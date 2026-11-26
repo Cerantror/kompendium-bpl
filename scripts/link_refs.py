@@ -1,10 +1,9 @@
-"""Łączy każde pytanie (baza ULC + pytania kontrolne) z fragmentem kompendium, który je wyjaśnia.
+"""Łączy każde pytanie z bazy ULC z fragmentem kompendium, który je wyjaśnia.
 
 - kandydaci: li, p, tr, dd, details, figcaption, .stat we wszystkich blokach src/blocks/*.html
 - zapisuje build/refs.json {id_pytania: id_elementu} i build/refs_review.json (powiązania o niskiej pewności)
 - zapisuje build/blocks/*.html: kopie bloków z dodanymi id na powiązanych elementach
 Ręczne poprawki: data/refs_manual.json {id_pytania: "<blok>|<fragment tekstu elementu docelowego>"}
-Pytania kontrolne mają id K1, K2, … w kolejności z data/own.json.
 """
 import json, re, glob, os, math, collections, unicodedata
 from bs4 import BeautifulSoup
@@ -65,10 +64,7 @@ N = len(units)
 idf = lambda w: math.log((N + 1) / (df[w] + 1)) + 0.5
 W = lambda X: sum(idf(w) for w in X)
 
-bank = json.load(open(P('data', 'bank.json'), encoding='utf-8'))
-own = json.load(open(P('data', 'own.json'), encoding='utf-8'))
-for i, q in enumerate(own): q['id'] = 'K%d' % (i + 1); q['s'] = 'own'
-allq = own + bank
+allq = json.load(open(P('data', 'bank.json'), encoding='utf-8'))
 manual = json.load(open(P('data', 'refs_manual.json'), encoding='utf-8')) if os.path.exists(P('data', 'refs_manual.json')) else {}
 
 refs, review, used, missing_manual = {}, [], set(), []
