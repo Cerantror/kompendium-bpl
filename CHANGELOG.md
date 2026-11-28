@@ -2,6 +2,22 @@
 
 Najnowsze zmiany są na górze. Data wersji jest też widoczna na stronie (blok „Kontakt i zgłoszenia”) i na okładce PDF.
 
+## 28.11.2026 – Prawo lotnicze: 34 pytania z listy ULC z 2012
+
+Dział „Prawo lotnicze” został porównany z wcześniejszą listą pytań ULC (PL(FB), 12.10.2012), która ma w tym dziale 186 pytań. Wszystkie te numery są w pliku z 4.04.2025 (który ma jeszcze 21 nowych), ale ULC przerobił 99 z nich:
+
+- pod 34 numerami jest dziś inne pytanie – **dawne pytania zostały dodane do bazy** z dopiskiem „/2012” w numerze (np. PL010-0027/2012, pole `"src": "2012"`),
+- w 41 pytaniach zmieniła się poprawna odpowiedź (zwykle zniknęło „Wszystkie odpowiedzi są prawidłowe”) – w bazie zostaje tylko wersja z 2025,
+- w 24 zmieniły się błędne odpowiedzi albo samo brzmienie pytania – w bazie zostaje wersja z 2025.
+
+Do tego:
+
+- Baza ma teraz 1020 pytań, a „Prawo lotnicze” – 241.
+- 12 z dodanych pytań ma adnotację: dziesięć opisuje dawne krajowe przepisy o licencjonowaniu (ważność licencji i uprawnień), jedno – dawny tryb odwołania od orzeczenia lekarza orzecznika, jedno pyta o rezerwat, którego nie nazywa. Adnotację ma teraz 37 pytań.
+- Blok „Prawo lotnicze”: nowa część „Pytania z listy ULC z 2012 – dawne brzmienie” z faktami do tych pytań.
+- Odnośniki: fragmenty w elemencie z klasą `refs-manual` nie biorą udziału w automatycznym dopasowaniu, żeby aktualne pytania nie prowadziły do części o dawnym brzmieniu.
+- Zapis poprawiony tak jak w pozostałych pytaniach (spacje, łączniki, oczywiste literówki, zbędne przecinki na końcu odpowiedzi).
+
 ## 28.11.2026 – Nawigacja: cztery pytania z wcześniejszej listy ULC
 
 Dział „Nawigacja” został porównany z wcześniejszą listą pytań ULC (PL(FB), 12.10.2012), która ma w tym dziale 88 pytań. Plik z 4.04.2025 ma 84 z tych numerów; cztery brakujące zostały dodane do bazy (pole `"src": "2012"`):

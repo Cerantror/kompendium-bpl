@@ -50,7 +50,8 @@ for f in sorted(glob.glob(P('src', 'blocks', '*.html'))):
         n += 1
         uid = el.get('id') or f'x-{bid}-{n}'
         units.append({'f': f, 'b': bid, 'el': el, 'id': uid, 'text': t, 'T': set(toks(t)),
-                      'ulc': bool(el.find_parent(lambda tag: False)), 'len': len(t)})
+                      'ulc': bool(el.find_parent(lambda tag: False)), 'len': len(t),
+                      'manual': bool(el.find_parent(class_='refs-manual'))})  # tylko dla odnośników ręcznych
 # mark units inside ULC sections (after <h3 id="*-ulc">)
 for f, (soup, bid) in soups.items():
     h = soup.find('h3', id=re.compile(r'-ulc$'))
@@ -58,9 +59,10 @@ for f, (soup, bid) in soups.items():
     after = set(id(x) for x in h.find_all_next())
     for u in units:
         if u['f'] == f and id(u['el']) in after: u['ulc'] = True
+auto = [u for u in units if not u['manual']]  # fragmenty brane pod uwagę przy automatycznym dopasowaniu
 df = collections.Counter()
-for u in units: df.update(u['T'])
-N = len(units)
+for u in auto: df.update(u['T'])
+N = len(auto)
 idf = lambda w: math.log((N + 1) / (df[w] + 1)) + 0.5
 W = lambda X: sum(idf(w) for w in X)
 
@@ -78,7 +80,7 @@ for q in allq:
     A = set(toks(answer_text(q))); Q = set(toks(q['q'])) - A
     wa, wq = W(A) or 1, W(Q) or 1
     scored = []
-    for u in units:
+    for u in auto:
         sa = W(A & u['T']) / wa
         if sa < 0.12 and W(Q & u['T']) / wq < 0.5: continue
         sq = W(Q & u['T']) / wq if Q else 1

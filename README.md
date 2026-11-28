@@ -1,6 +1,6 @@
 # Kompendium pilota balonowego (BPL)
 
-Interaktywne kompendium do egzaminu teoretycznego na licencję pilota balonowego **BPL** w Urzędzie Lotnictwa Cywilnego. Cała wiedza z 9 przedmiotów egzaminu w jednym miejscu i baza **986 pytań**: 903 z [pliku ULC z 4.04.2025](https://ulc.gov.pl/_download/personel_lotniczy/lke/bpl.pdf), 13 z numerami ULC spoza tego pliku i 70 z radiotechniki z quizem i egzaminem próbnym.
+Interaktywne kompendium do egzaminu teoretycznego na licencję pilota balonowego **BPL** w Urzędzie Lotnictwa Cywilnego. Cała wiedza z 9 przedmiotów egzaminu w jednym miejscu i baza **1020 pytań**: 903 z [pliku ULC z 4.04.2025](https://ulc.gov.pl/_download/personel_lotniczy/lke/bpl.pdf), 47 z numerami ULC spoza tego pliku i 70 z radiotechniki z quizem i egzaminem próbnym.
 
 **Strona: [cerantror.github.io/kompendium-bpl](https://cerantror.github.io/kompendium-bpl/)**
 
@@ -10,7 +10,7 @@ Kompendium powstało na podstawie kursu BPL w FBSN i oficjalnej bazy pytań ULC.
 
 - **12 bloków wiedzy**: droga do licencji BPL, 9 przedmiotów egzaminu ULC, praktyka na balonie SP-BFN i ściągawka liczb.
 - **Quiz** w dwóch trybach: nauka (od razu widzisz poprawną odpowiedź i odnośnik do wyjaśnienia) oraz egzamin próbny z liczbą pytań, czasem i progiem 75% jak w ULC.
-- **Jedna baza pytań** – wszystkie 986, w quizie, w egzaminie próbnym i pod każdym blokiem z przedmiotu egzaminu.
+- **Jedna baza pytań** – wszystkie 1020, w quizie, w egzaminie próbnym i pod każdym blokiem z przedmiotu egzaminu.
 - **Odnośnik przy każdym pytaniu**: po złej odpowiedzi przechodzisz do fragmentu kompendium, który wyjaśnia pytanie, i jednym kliknięciem wracasz do testu.
 - Kalkulatory, checklisty, tryb jasny i ciemny. Strona to jeden plik HTML – działa też offline.
 - **Wersja PDF** do druku: spis treści, wszystkie bloki i cała baza pytań z odpowiedziami.
@@ -31,7 +31,7 @@ Wyniki quizu i listę pytań, w których się pomyliłeś, zapisuje tylko Twoja 
 
 ## Klucz ULC ma zawsze rację
 
-Na egzaminie liczy się odpowiedź z klucza ULC – także wtedy, gdy opiera się na dawnych przepisach albo jest merytorycznie wątpliwa. Kompendium i quiz traktują ją jako poprawną. Tam, gdzie klucz różni się od obecnych przepisów lub od fizyki (np. dawne krajowe przepisy o tlenie i lotach nocnych, stare wytyczne pierwszej pomocy), pod tekstem i pod odpowiedzią w quizie jest **adnotacja** z wyjaśnieniem. W bazie jest 25 takich pytań.
+Na egzaminie liczy się odpowiedź z klucza ULC – także wtedy, gdy opiera się na dawnych przepisach albo jest merytorycznie wątpliwa. Kompendium i quiz traktują ją jako poprawną. Tam, gdzie klucz różni się od obecnych przepisów lub od fizyki (np. dawne krajowe przepisy o tlenie i lotach nocnych, stare wytyczne pierwszej pomocy), pod tekstem i pod odpowiedzią w quizie jest **adnotacja** z wyjaśnieniem. W bazie jest 37 takich pytań.
 
 ## Treść pytań a plik ULC
 
@@ -41,13 +41,15 @@ Pytania są zgodne z plikiem ULC `bpl.pdf`: te same numery, ta sama kolejność 
 - sklejone wyrazy i oczywiste literówki, np. „oczyi”, „Prezez ULC”,
 - ukośniki użyte jako nawiasy, proste cudzysłowy, spacje przed dwukropkiem, zakresy liczb bez półpauzy.
 
-Jedenaście pytań nie pochodzi z pliku z 4.04.2025, tylko z wcześniejszej listy pytań ULC (PL(FB), 12.10.2012); w pliku z 2025 ich nie ma:
+45 pytań nie pochodzi z pliku z 4.04.2025, tylko z wcześniejszej listy pytań ULC (PL(FB), 12.10.2012). Jedenaście z nich ma numery, których w pliku z 2025 nie ma:
 
 - „Człowiek”: PL040-0170, PL040-0234, PL040-0235,
 - „Meteorologia”: PL050-0029, PL050-0041, PL050-0047, PL050-0083,
 - „Nawigacja”: PL060-0192, PL060-0193, PL060-0194, PL060-0195.
 
-W `data/bank.json` mają pole `"src": "2012"`. Pozostałe numery pytań w tych trzech działach są w obu plikach te same; tam, gdzie ULC zmienił brzmienie pytania, w bazie jest wersja z 2025.
+Pozostałe 34 to pytania z „Prawa lotniczego”, pod których numerami plik z 2025 ma już inne pytanie. Mają w numerze dopisek „/2012”, np. PL010-0027/2012, i stoją w bazie obok aktualnego pytania o tym samym numerze. Część z nich opisuje dawne krajowe przepisy o licencjonowaniu – mówi o tym adnotacja.
+
+Wszystkie 45 mają w `data/bank.json` pole `"src": "2012"`. Pozostałe numery pytań w tych działach są w obu plikach te same; tam, gdzie ULC zmienił tylko brzmienie pytania albo odpowiedzi, w bazie jest wersja z 2025.
 
 Dział „Łączność” ma 72 pytania, których nie ma w żadnym z tych dwóch plików ULC:
 
@@ -76,7 +78,7 @@ src/
   shell_script.js      logika strony: nawigacja, quiz, egzamin próbny, odnośniki, kalkulatory
   blocks/NN_nazwa.html bloki wiedzy – jeden plik = jeden blok
 data/
-  bank.json            986 pytań (pierwsza odpowiedź = poprawna według klucza, adn = adnotacja, src = pytanie spoza pliku ULC z 2025)
+  bank.json            1020 pytań (pierwsza odpowiedź = poprawna według klucza, adn = adnotacja, src = pytanie spoza pliku ULC z 2025)
   refs_manual.json     ręczne poprawki odnośników pytanie → fragment tekstu
 scripts/
   link_refs.py         łączy każde pytanie z fragmentem tekstu, który je wyjaśnia
@@ -97,7 +99,7 @@ VERSION                data wersji pokazywana na stronie i w PDF
 - **Tekst kompendium** – pliki `src/blocks/*.html`. Każdy blok to `<section class="block" id="…" data-title="…" data-group="…">`. Fragmenty, które odpowiadają tylko na pytania z bazy ULC, są na końcu bloku w sekcji „Z bazy ULC – do zapamiętania”.
 - **Adnotacja w tekście** – wewnątrz punktu listy: `<span class="adn"><b>Adnotacja:</b> …</span>`.
 - **Baza ULC** – `data/bank.json`. Nie zmieniaj treści pytań ani klucza. Dozwolone są tylko poprawki zapisu (literówki, zgubione znaki, spacje) – opisz je w [CHANGELOG.md](CHANGELOG.md). Zastrzeżenia do klucza wpisuj jako `"adn"`.
-- **Odnośniki** – tworzą się automatycznie. Jeśli pytanie prowadzi do złego fragmentu, dopisz do `data/refs_manual.json` wpis `"ID_PYTANIA": "<id bloku>|<fragment tekstu docelowego punktu>"`. Pytania o niskiej pewności dopasowania lądują w `build/refs_review.json`.
+- **Odnośniki** – tworzą się automatycznie. Jeśli pytanie prowadzi do złego fragmentu, dopisz do `data/refs_manual.json` wpis `"ID_PYTANIA": "<id bloku>|<fragment tekstu docelowego punktu>"`. Pytania o niskiej pewności dopasowania lądują w `build/refs_review.json`. Fragmenty wewnątrz elementu z klasą `refs-manual` są pomijane przy automatycznym dopasowaniu – można do nich prowadzić tylko wpisem w `data/refs_manual.json`.
 - **Data wersji** – plik `VERSION`. Każdą zmianę dopisz też do [CHANGELOG.md](CHANGELOG.md).
 
 Po każdej zmianie przebuduj pliki w `docs/` i dodaj je do commita.
@@ -111,7 +113,7 @@ pip install -r requirements.txt
 python3 scripts/build.py
 ```
 
-Skrypt sprawdza, czy każde z 986 pytań ma odnośnik do tekstu i czy w HTML nie ma powtórzonych identyfikatorów ani pustych kotwic – przy błędzie przerywa budowanie.
+Skrypt sprawdza, czy każde z 1020 pytań ma odnośnik do tekstu i czy w HTML nie ma powtórzonych identyfikatorów ani pustych kotwic – przy błędzie przerywa budowanie.
 
 PDF (dodatkowo Node.js 18+):
 
