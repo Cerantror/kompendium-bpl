@@ -12,10 +12,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 read = lambda *a: io.open(P(*a), encoding='utf-8').read()
 
+SOURCES = {None: 'plik ULC 4.04.2025', '2012': 'lista ULC 12.10.2012', 'ulc': 'numer ULC, spoza list BPL',
+           'rt': 'radiotechnika, bez numeru ULC'}  # pole src w data/bank.json → kolumna „Źródło” w CSV
 SUBJECTS = {  # prefiks numeru pytania ULC → przedmiot egzaminu
     'PL010': 'Prawo lotnicze', 'PL024': 'Ogólna wiedza o SP', 'PL030': 'Wykonanie i planowanie lotu',
     'PL040': 'Człowiek', 'PL050': 'Meteorologia', 'PL060': 'Nawigacja', 'PL070': 'Procedury operacyjne',
     'PL080': 'Zasady lotu', 'PL090': 'Łączność', 'PL100': 'Procedury operacyjne',
+    'RT': 'Łączność',  # pytania z radiotechniki bez numeru ULC (RT-01…)
 }
 
 
@@ -38,7 +41,7 @@ def build_page():
     bad = [i for i in ids if not re.fullmatch(r'[A-Za-z0-9-]+', i)]
     dup = sorted({i for i in ids if ids.count(i) > 1})
     missing = sorted(h for h in set(re.findall(r'href="#([^"]+)"', html)) if h not in ids)
-    print('Strona: %d KB | pytania ULC: %d' % (len((html + scripts).encode()) // 1024, len(bank)))
+    print('Strona: %d KB | pytania: %d' % (len((html + scripts).encode()) // 1024, len(bank)))
     if bad or dup or missing:
         raise SystemExit('Błędy w HTML – niepoprawne id: %s | powtórzone id: %s | brakujące kotwice: %s' % (bad, dup, missing))
 
@@ -62,9 +65,10 @@ def export_csv():
     bank = json.load(open(P('data', 'bank.json'), encoding='utf-8'))
     with io.open(P('docs', 'baza-pytan-ulc-2025.csv'), 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.writer(f, delimiter=';', lineterminator='\r\n')
-        w.writerow(['Numer', 'Przedmiot', 'Pytanie', 'Odpowiedź poprawna (ODP1)', 'ODP2', 'ODP3', 'ODP4', 'Adnotacja'])
+        w.writerow(['Numer', 'Przedmiot', 'Pytanie', 'Odpowiedź poprawna (ODP1)', 'ODP2', 'ODP3', 'ODP4', 'Adnotacja', 'Źródło'])
         for q in bank:
-            w.writerow([q['id'], SUBJECTS[q['id'][:5]], q['q']] + q['a'] + [q.get('adn', '')])
+            answers = (q['a'] + [''])[:4]  # pytania z radiotechniki mają trzy odpowiedzi
+            w.writerow([q['id'], SUBJECTS[q['id'].split('-')[0]], q['q']] + answers + [q.get('adn', ''), SOURCES[q.get('src')]])
     print('CSV: %d pytań, %d z adnotacją' % (len(bank), sum(1 for q in bank if q.get('adn'))))
 
 

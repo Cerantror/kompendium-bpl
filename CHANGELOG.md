@@ -2,6 +2,20 @@
 
 Najnowsze zmiany są na górze. Data wersji jest też widoczna na stronie (blok „Kontakt i zgłoszenia”) i na okładce PDF.
 
+## 28.11.2026 – Łączność: 72 pytania spoza pliku ULC
+
+Do działu „Łączność” doszły 72 pytania, których nie ma w plikach ULC z pytaniami do BPL (ani z 4.04.2025, ani z 12.10.2012). Baza ma teraz 978 pytań, a „Łączność” – 124.
+
+- **PL090-0019** – raport czytelności 3 lub niższy podczas łączności sprawdzającej; **PL090-0022** – znak wywoławczy „Gdańsk Zbliżanie”. Oba mają numery ULC.
+- **RT-01 do RT-71** (bez RT-35) – 70 pytań z radiotechniki: jednostki, modulacja, odstęp międzykanałowy, nadajnik, odbiornik superheterodynowy, anteny, simpleks. Nie mają numerów ULC i mają po trzy odpowiedzi.
+- RT-21 („aktualnie obowiązujący odstęp międzykanałowy” – klucz: 25 kHz) ma adnotację o odstępie 8,33 kHz. Adnotację ma teraz 25 pytań.
+- RT-51: w materiale źródłowym pierwsza odpowiedź była rozbita na dwie części; pytanie zostało złożone z powrotem do trzech odpowiedzi, a poprawna jest ta sama co w RT-50 (różnica o częstotliwość pośrednią).
+- Zapis poprawiony tak jak w pozostałych pytaniach: potęgi (10⁻⁶), Δf/f, λ, spacje przed jednostkami, oczywiste literówki.
+- Blok „Łączność”: nowa część „Radiotechnika – budowa i działanie radiostacji” z faktami do tych pytań oraz dwa fakty do pytań PL090-0019 i PL090-0022.
+- Nowe pytania są w tej samej puli co pytania ULC, więc losuje je także egzamin próbny z „Łączności”.
+- Quiz, PDF i CSV obsługują pytania z trzema odpowiedziami. CSV ma nową kolumnę „Źródło”.
+- W `data/bank.json` pole `src`: `"ulc"` – numer ULC spoza plików BPL, `"rt"` – radiotechnika.
+
 ## 28.11.2026 – trzy pytania z wcześniejszej listy ULC
 
 Dział „Człowiek – możliwości i ograniczenia” został porównany z wcześniejszą listą pytań ULC (PL(FB), 12.10.2012), która ma w tym dziale 300 pytań. W pliku z 4.04.2025 jest ich 297 – tych samych, bez trzech. Te trzy pytania zostały dodane do bazy:

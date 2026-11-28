@@ -1,6 +1,6 @@
 # Kompendium pilota balonowego (BPL)
 
-Interaktywne kompendium do egzaminu teoretycznego na licencję pilota balonowego **BPL** w Urzędzie Lotnictwa Cywilnego. Cała wiedza z 9 przedmiotów egzaminu w jednym miejscu i pełna baza **906 przykładowych pytań ULC** (903 z [pliku ULC z 4.04.2025](https://ulc.gov.pl/_download/personel_lotniczy/lke/bpl.pdf) i 3 z wcześniejszej listy ULC z 2012) z quizem i egzaminem próbnym.
+Interaktywne kompendium do egzaminu teoretycznego na licencję pilota balonowego **BPL** w Urzędzie Lotnictwa Cywilnego. Cała wiedza z 9 przedmiotów egzaminu w jednym miejscu i baza **978 pytań**: 903 z [pliku ULC z 4.04.2025](https://ulc.gov.pl/_download/personel_lotniczy/lke/bpl.pdf), 5 z numerami ULC spoza tego pliku i 70 z radiotechniki z quizem i egzaminem próbnym.
 
 **Strona: [cerantror.github.io/kompendium-bpl](https://cerantror.github.io/kompendium-bpl/)**
 
@@ -10,10 +10,10 @@ Kompendium powstało na podstawie kursu BPL w FBSN i oficjalnej bazy pytań ULC.
 
 - **12 bloków wiedzy**: droga do licencji BPL, 9 przedmiotów egzaminu ULC, praktyka na balonie SP-BFN i ściągawka liczb.
 - **Quiz** w dwóch trybach: nauka (od razu widzisz poprawną odpowiedź i odnośnik do wyjaśnienia) oraz egzamin próbny z liczbą pytań, czasem i progiem 75% jak w ULC.
-- **Tylko pytania z bazy ULC** – wszystkie 906, w quizie, w egzaminie próbnym i pod każdym blokiem z przedmiotu egzaminu.
+- **Jedna baza pytań** – wszystkie 978, w quizie, w egzaminie próbnym i pod każdym blokiem z przedmiotu egzaminu.
 - **Odnośnik przy każdym pytaniu**: po złej odpowiedzi przechodzisz do fragmentu kompendium, który wyjaśnia pytanie, i jednym kliknięciem wracasz do testu.
 - Kalkulatory, checklisty, tryb jasny i ciemny. Strona to jeden plik HTML – działa też offline.
-- **Wersja PDF** do druku: spis treści, wszystkie bloki i cała baza ULC z odpowiedziami.
+- **Wersja PDF** do druku: spis treści, wszystkie bloki i cała baza pytań z odpowiedziami.
 
 ## Jak korzystać
 
@@ -31,7 +31,7 @@ Wyniki quizu i listę pytań, w których się pomyliłeś, zapisuje tylko Twoja 
 
 ## Klucz ULC ma zawsze rację
 
-Na egzaminie liczy się odpowiedź z klucza ULC – także wtedy, gdy opiera się na dawnych przepisach albo jest merytorycznie wątpliwa. Kompendium i quiz traktują ją jako poprawną. Tam, gdzie klucz różni się od obecnych przepisów lub od fizyki (np. dawne krajowe przepisy o tlenie i lotach nocnych, stare wytyczne pierwszej pomocy), pod tekstem i pod odpowiedzią w quizie jest **adnotacja** z wyjaśnieniem. W bazie są 24 takie pytania.
+Na egzaminie liczy się odpowiedź z klucza ULC – także wtedy, gdy opiera się na dawnych przepisach albo jest merytorycznie wątpliwa. Kompendium i quiz traktują ją jako poprawną. Tam, gdzie klucz różni się od obecnych przepisów lub od fizyki (np. dawne krajowe przepisy o tlenie i lotach nocnych, stare wytyczne pierwszej pomocy), pod tekstem i pod odpowiedzią w quizie jest **adnotacja** z wyjaśnieniem. W bazie jest 25 takich pytań.
 
 ## Treść pytań a plik ULC
 
@@ -42,6 +42,13 @@ Pytania są zgodne z plikiem ULC `bpl.pdf`: te same numery, ta sama kolejność 
 - ukośniki użyte jako nawiasy, proste cudzysłowy, spacje przed dwukropkiem, zakresy liczb bez półpauzy.
 
 Trzy pytania z działu „Człowiek” – PL040-0170, PL040-0234 i PL040-0235 – nie pochodzą z pliku z 4.04.2025, tylko z wcześniejszej listy pytań ULC (PL(FB), 12.10.2012); w pliku z 2025 ich nie ma. W `data/bank.json` mają pole `"src": "2012"`. Pozostałe pytania tego działu są w obu plikach te same.
+
+Dział „Łączność” ma 72 pytania, których nie ma w żadnym z tych dwóch plików ULC:
+
+- PL090-0019 i PL090-0022 – pytania z numerami ULC (`"src": "ulc"`),
+- RT-01 do RT-71 (bez RT-35) – 70 pytań z radiotechniki: jednostki, modulacja, nadajnik, odbiornik superheterodynowy, anteny. Nie mają numerów ULC i mają po trzy odpowiedzi (`"src": "rt"`).
+
+Te pytania są w tej samej puli co pytania ULC z „Łączności”, więc losuje je też egzamin próbny.
 
 Opis poprawek: [CHANGELOG.md](CHANGELOG.md).
 
@@ -63,7 +70,7 @@ src/
   shell_script.js      logika strony: nawigacja, quiz, egzamin próbny, odnośniki, kalkulatory
   blocks/NN_nazwa.html bloki wiedzy – jeden plik = jeden blok
 data/
-  bank.json            906 pytań ULC (pierwsza odpowiedź = klucz ULC, adn = adnotacja, src = pytanie spoza pliku z 2025)
+  bank.json            978 pytań (pierwsza odpowiedź = poprawna według klucza, adn = adnotacja, src = pytanie spoza pliku ULC z 2025)
   refs_manual.json     ręczne poprawki odnośników pytanie → fragment tekstu
 scripts/
   link_refs.py         łączy każde pytanie z fragmentem tekstu, który je wyjaśnia
@@ -98,7 +105,7 @@ pip install -r requirements.txt
 python3 scripts/build.py
 ```
 
-Skrypt sprawdza, czy każde z 906 pytań ma odnośnik do tekstu i czy w HTML nie ma powtórzonych identyfikatorów ani pustych kotwic – przy błędzie przerywa budowanie.
+Skrypt sprawdza, czy każde z 978 pytań ma odnośnik do tekstu i czy w HTML nie ma powtórzonych identyfikatorów ani pustych kotwic – przy błędzie przerywa budowanie.
 
 PDF (dodatkowo Node.js 18+):
 
@@ -112,7 +119,7 @@ python3 scripts/build_pdf.py
 
 - **Treść kompendium** (`src/blocks/`, adnotacje oraz strona i PDF w `docs/`) – [CC BY-NC-SA 4.0](LICENSE-CONTENT.md): możesz kopiować i przerabiać z podaniem autora, niekomercyjnie i na tych samych warunkach.
 - **Kod** (`scripts/`, `pdf/`, `src/shell_*`) – [MIT](LICENSE).
-- **Pytania z bazy ULC** (`data/bank.json` poza adnotacjami) pochodzą z publicznych plików Urzędu Lotnictwa Cywilnego i nie są objęte licencją repozytorium.
+- **Pytania** (`data/bank.json` poza adnotacjami) nie są objęte licencją repozytorium: pochodzą z publicznych plików Urzędu Lotnictwa Cywilnego, a 72 pytania z działu „Łączność” – spoza tych plików.
 
 ## Zastrzeżenie
 

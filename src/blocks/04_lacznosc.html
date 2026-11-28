@@ -2,7 +2,7 @@
 <header class="block-head">
 <p class="eyebrow">Przedmiot 4 · egzamin 10 pytań / 20 min</p>
 <h2>Łączność</h2>
-<p class="lead">Radiotelefonia VFR: jak działa radio lotnicze, jak budować korespondencję, standardowe słowa, procedury w niebezpieczeństwie i przy utracie łączności. Egzamin z łączności w ULC jest jednocześnie egzaminem na świadectwo radiooperatora. W bazie ULC z 2025 r. przybyło pytań z tego przedmiotu (52 zamiast 18) – m.in. o emisji A3E, separacji 8,33 kHz, RMZ i skali słyszalności.</p>
+<p class="lead">Radiotelefonia VFR: jak działa radio lotnicze, jak budować korespondencję, standardowe słowa, procedury w niebezpieczeństwie i przy utracie łączności. Egzamin z łączności w ULC jest jednocześnie egzaminem na świadectwo radiooperatora. W bazie ULC z 2025 r. przybyło pytań z tego przedmiotu (52 zamiast 18) – m.in. o emisji A3E, separacji 8,33 kHz, RMZ i skali słyszalności. Do bazy dołożone są też dwa pytania z numerami ULC spoza tego pliku i 70 pytań z radiotechniki (ostatnia część bloku).</p>
 </header>
 
 <h3 id="lacznosc-radio">Jak działa radio lotnicze</h3>
@@ -145,6 +145,7 @@
 <ul class="ulc-facts">
 <li>Brak odpowiedzi na pierwsze wywołanie: ponów je <b>nie wcześniej niż po 10 sekundach</b>, a gdy dalej cisza – sprawdź, czy wybrano właściwą częstotliwość.</li>
 <li>Sprawdzenie łączności = nawiązanie dwustronnej łączności na danej częstotliwości i wymiana raportów o czytelności w skali <b>5-stopniowej</b>.</li>
+<li>Raport czytelności <b>3 lub niższy</b> podczas łączności sprawdzającej: pilot nie podejmuje czynności lotniczych przed startem, dopóki służby techniczne nie usuną usterki radiostacji, i ponownie sprawdza łączność.</li>
 <li>Zezwolenia, instrukcje, parametry lotu i inne ważne informacje pilot potwierdza, powtarzając je i podając swój znak wywoławczy.</li>
 <li>Wymianę korespondencji stacja odbiorcza kończy, nadając <b>swój znak wywoławczy</b>.</li>
 <li>Skróconego znaku wywoławczego stacja pokładowa używa dopiero, gdy stacja naziemna tak ją wywoła. SP-AHN skraca się do <b>SHN</b> (pierwsza litera i dwie ostatnie). Zmiana znaku wywoławczego – tylko na polecenie organu kontroli ruchu.</li>
@@ -159,6 +160,7 @@
 <h4>Stacje i służby</h4>
 <ul class="ulc-facts">
 <li>Stację lotniczą identyfikuje nazwa lokalizacji i nazwa organu lub służby. Przyrostek <b>KONTROLA</b> = kontrola obszaru; <b>RADIO</b> = stacja na lotnisku, która nie zapewnia służb ruchu lotniczego.</li>
+<li>Znak wywoławczy „Gdańsk Zbliżanie” oznacza <b>organ kontroli zbliżania</b> Gdańsk.</li>
 <li><b>Rozgłaszanie</b> – nadawanie wiadomości dla żeglugi powietrznej nieadresowanych do określonej stacji, np. <b>ATIS</b>.</li>
 <li>Najniższą kategorię pierwszeństwa spośród wymienionych ma <b>depesza meteorologiczna</b>.</li>
 </ul>
@@ -167,5 +169,58 @@
 <li>Sygnał niebezpieczeństwa: <b>MAYDAY</b>. Wywołanie zawiera co najmniej: 3 × MAYDAY, znak wywoławczy, rodzaj niebezpieczeństwa, pozycję i parametry lotu, zamiary dowódcy, rodzaj oczekiwanej pomocy – na bieżącej częstotliwości, a gdy to niemożliwe, na 121,500 MHz.</li>
 <li>Korespondencja w sytuacji naglącej: na częstotliwości, na której ją rozpoczęto, na 121,5 MHz, a w razie potrzeby na dowolnej dostępnej.</li>
 <li>Utrata łączności ze stacją naziemną: nadawaj <b>„na ślepo”</b> na jej częstotliwości. Nadawanie na ślepo = dwukrotne przekazanie depeszy na częstotliwości podstawowej i zapasowej ze słowami „NADAJĘ NA ŚLEPO”.</li>
+</ul>
+<h3 id="lacznosc-radiotechnika">Radiotechnika – budowa i działanie radiostacji</h3>
+<p class="small">Fakty do 70 pytań z radiotechniki (numery RT-01 do RT-71). Te pytania nie mają numerów ULC i nie ma ich w plikach ULC z pytaniami do BPL; każde ma trzy odpowiedzi. Odpowiedzi według klucza.</p>
+<h4>Jednostki i podstawy elektrotechniki</h4>
+<ul class="ulc-facts">
+<li><b>Jednostki podstawowe</b> (nazwa, skrót, symbol): napięcie – wolt, V, E; natężenie prądu – amper, A, I; częstotliwość – herc, Hz, f; moc – wat, W, P.</li>
+<li><b>Pojemność akumulatora</b>, baterii lub ogniwa (źródła prądu stałego) wyraża się w amperogodzinach (Ah).</li>
+<li><b>Przedrostki</b>: 1 MHz (megaherc) = 10⁶ Hz; 1 mV (miliwolt) = 10⁻³ V. Wartość skuteczna napięcia sieci energetycznej w gniazdku: <b>230 V</b>.</li>
+<li><b>Rezonans</b> w obwodzie z cewką L i kondensatorem C zachodzi, gdy reaktancje są równe: X<sub>L</sub> − X<sub>C</sub> = 0.</li>
+<li><b>Częstotliwość a długość fali</b>: λ [m] = 300 / f [MHz].</li>
+</ul>
+<h4>Pasma, modulacja, kanały</h4>
+<ul class="ulc-facts">
+<li><b>Zakresy fal</b> używane w lotnictwie do łączności radiotelefonicznej: HF i VHF. Lotnicze urządzenia radiotelefoniczne VHF pracują w zakresie <b>118,000–136,975 MHz</b>.</li>
+<li><b>Modulacja amplitudy</b> – amplituda fali nośnej zmienia się pod wpływem zmian napięcia sygnału modulującego. W lotniczym paśmie VHF stosuje się modulację amplitudy, rodzaj emisji <b>A3E</b>.</li>
+<li><b>Głębokość modulacji</b> – stosunek amplitudy napięcia modulującego małej częstotliwości do amplitudy fali nośnej, pomnożony przez 100 (w procentach). Pasmo częstotliwości akustycznych (m.cz.) w radiostacjach lotniczych: <b>300–3400 Hz</b>.</li>
+<li><b>Modulacja częstotliwości</b> – częstotliwość fali nośnej zmienia się w takt częstotliwości sygnału modulującego. Jej cechy: duża odporność na zakłócenia i mały pobór mocy ze źródła zasilania.</li>
+<li><b>Pasmo HF</b> (3–30 MHz): modulacja amplitudy jednowstęgowa, emisja <b>J3E</b>. Zalety modulacji jednowstęgowej: mniejsze zajmowane pasmo częstotliwości i zysk energetyczny w stosunku do modulacji dwuwstęgowej. Dalekosiężna łączność w paśmie HF wykorzystuje odbicie fali przestrzennej od jonosfery.</li>
+<li><b>Odstęp międzykanałowy</b> w lotniczym paśmie VHF: według klucza aktualnie obowiązujący to <b>25 kHz</b>, a zalecany – <b>8,33 kHz</b>.<span class="adn"><b>Adnotacja:</b> Pytanie opisuje stan sprzed wprowadzenia odstępu 8,33 kHz. Dziś radiostacje pokładowe w Europie muszą obsługiwać odstęp 8,33 kHz, a w Polsce stosuje się separację 8,33/25 kHz (klucz pytania PL090-0054).</span></li>
+<li><b>Stabilność częstotliwości</b> Δf/f w zakresie VHF: 35×10⁻⁶ przy odstępie międzykanałowym 25 kHz i 5×10⁻⁶ przy odstępie 8,33 kHz. Uzyskuje się ją dzięki rezonatorom kwarcowym w generatorach w.cz.</li>
+<li><b>Synteza częstotliwości</b> daje w nadajniku widmo punktowych częstotliwości, np. co 25 kHz, w całym lotniczym paśmie VHF.</li>
+<li><b>Selektywność odbiornika</b> przy spadku wzmocnienia −6 dB: ±8 kHz dla odstępu międzykanałowego 25 kHz i ±2,8 kHz dla odstępu 8,33 kHz.</li>
+</ul>
+<h4>Moc, czułość, zasięg</h4>
+<ul class="ulc-facts">
+<li><b>Moc nadajnika</b> wyraża się w watach albo w dBm. Radiostacje lotnicze VHF pracują z mocą około <b>20 W</b>, a radiostacje zakresu HF – około <b>400 W</b>.</li>
+<li><b>Czułość odbiornika</b> określa się w mikrowoltach; odbiornik pokładowy ma czułość na poziomie kilku mikrowoltów. Czułość użytkowa to najmniejszy sygnał wejściowy, przy którym na wyjściu odbiornika otrzymuje się określoną moc wyjściową przy założonym stosunku sygnału do szumu.</li>
+<li><b>Niezawodna łączność</b> według ICAO: prawdopodobieństwo utraty łączności radiowej nie większe niż 10⁻⁵.</li>
+<li><b>Natężenie pola</b> potrzebne do niezawodnej łączności: około 75 μV/m przy antenie odbiorczej samolotu (od nadajnika stacji naziemnej) i około 20 μV/m przy antenie odbiorczej stacji naziemnej (od nadajnika stacji pokładowej).</li>
+<li><b>Zasięg łączności VHF</b> statku powietrznego zależy w pierwszym rzędzie od wysokości lotu – ma ona wpływ zasadniczy.</li>
+</ul>
+<h4>Nadajnik i anteny</h4>
+<ul class="ulc-facts">
+<li><b>Generator w.cz.</b> w nadajniku wytwarza drgania elektryczne o częstotliwości fali nośnej.</li>
+<li><b>Wzmacniacz m.cz. w nadajniku</b> wzmacnia drgania elektryczne z mikrofonu do poziomu potrzebnego do zmodulowania fali nośnej. <b>Stopień modulujący</b> nakłada na falę nośną sygnał małej częstotliwości z informacją, którą fala ma przenieść do odbiornika.</li>
+<li><b>Antena nadawcza</b> wypromieniowuje w przestrzeń energię elektromagnetyczną (zmodulowaną falę nośną). <b>Antena odbiorcza</b> zamienia zmiany natężenia pola elektromagnetycznego wypromieniowanego przez nadajnik na napięcie elektryczne.</li>
+<li><b>Konstrukcja i wymiary anteny</b> zależą od długości fali, na której pracuje nadajnik. W radiotelefonii lotniczej stosuje się anteny prętowe, wspólne dla toru nadawczego i odbiorczego.</li>
+</ul>
+<h4>Odbiornik superheterodynowy</h4>
+<ul class="ulc-facts">
+<li><b>Wzmacniacz w.cz. w odbiorniku</b> wstępnie wydziela na obwodzie rezonansowym i wzmacnia zmodulowany sygnał w.cz. o częstotliwości korespondenta.</li>
+<li><b>Mieszacz</b> zamienia sygnał w.cz. o częstotliwości odbieranej fali nośnej (fn) na stałą częstotliwość pośrednią (fp).</li>
+<li><b>Generator lokalny (heterodyna)</b> ma częstotliwość (fh) mniejszą lub większą od częstotliwości generatora w.cz. nadajnika (fn) o częstotliwość pośrednią (fp).</li>
+<li><b>Wzmacniacz pośredniej częstotliwości</b> wzmacnia odbierany, zmodulowany sygnał o częstotliwości pośredniej. Filtry kwarcowe zapewniają w nim selekcję kanałów łączności, stabilność dostrojenia i wymagane pasmo przepuszczania; ten stopień decyduje o tłumieniu przesłuchów sąsiedniego kanału.</li>
+<li><b>Detektor</b> demoduluje sygnał pośredniej częstotliwości – w nim sygnał o częstotliwości modulacji (m.cz.) zostaje oddzielony od sygnału zmodulowanego.</li>
+<li><b>Wzmacniacz m.cz. w odbiorniku</b> wzmacnia sygnał otrzymany z detektora do poziomu potrzebnego do wysterowania słuchawek lub głośnika.</li>
+<li><b>Blokada szumów (squelch)</b> samoczynnie wyłącza wzmacniacz m.cz. na czas, kiedy do odbiornika nie dociera sygnał fali nośnej o częstotliwości, na którą jest nastrojony.</li>
+</ul>
+<h4>Mikrofon, słuchawki, praca w simpleksie</h4>
+<ul class="ulc-facts">
+<li><b>Mikrofony różnicowe</b> stosuje się w samolotach, bo eliminują hałas pochodzący od pracującego silnika.</li>
+<li><b>Słuchawki</b>: przy dwuosobowej załodze obie pary powinny mieć taką samą oporność.</li>
+<li><b>Simpleks w praktyce</b>: korespondentowi odpowiada się po zakończeniu jego frazy; w czasie nadawania odbiornik własnej stacji pozostaje włączony, ale nie odbiera docierających sygnałów; gdy trzy stacje nadają jednocześnie, żadna nie odbierze sygnału pozostałych.</li>
 </ul>
 </section>

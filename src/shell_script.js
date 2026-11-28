@@ -88,7 +88,7 @@ blocks.forEach(function(b){
   var html='';
   var nUlc=countQ(b.id);
   if(nUlc){
-    html+='<div class="practice"><p>Sprawdź się z tego bloku – pytania z bazy ULC</p>';
+    html+='<div class="practice"><p>Sprawdź się z tego bloku – pytania z bazy</p>';
     html+='<button class="btn primary" type="button" data-go="learn" data-n="20" data-b="'+b.id+'">20 losowych pytań</button>';
     html+='<button class="btn" type="button" data-go="learn" data-n="all" data-b="'+b.id+'">Wszystkie pytania ('+nUlc+')</button>';
     if(EXAMS[b.id])html+='<button class="btn" type="button" data-go="exam" data-b="'+b.id+'">Egzamin próbny ('+EXAMS[b.id].n+' pyt. · '+EXAMS[b.id].t+' min)</button>';
@@ -344,7 +344,7 @@ function renderSetup(msg){
     html+='<p class="qz-info" id="qs-info"></p><div><button class="btn primary" type="button" id="qs-go">Zacznij</button></div>';
   }else{
     html+='<div class="qz-row"><label for="qs-e">Egzamin<select id="qs-e">'+opts(examOpts,setup.exam)+'</select></label></div>';
-    html+='<p class="qz-info">Pytania losowane z bazy ULC; poprawna jest zawsze odpowiedź z klucza. Próg 75% w każdym przedmiocie. Czas biegnie od startu; po upływie egzamin kończy się sam.</p><div><button class="btn primary" type="button" id="qs-go">Rozpocznij egzamin próbny</button></div>';
+    html+='<p class="qz-info">Pytania losowane z bazy; poprawna jest zawsze odpowiedź z klucza. Próg 75% w każdym przedmiocie. Czas biegnie od startu; po upływie egzamin kończy się sam.</p><div><button class="btn primary" type="button" id="qs-go">Rozpocznij egzamin próbny</button></div>';
   }
   html+='</div>';
   var res=store.get('res',{});var rows=SUBJECTS.map(function(b){var e=res['exam:'+b],l=res['learn:'+b];if(!e&&!l)return '';return '<div><span>'+esc(titleOf(b))+'</span><b style="color:var(--'+((e||l).best>=75?'ok':'bad')+')">'+(e?'egz. '+e.best+'%':'nauka '+l.best+'%')+'</b></div>'}).join('');

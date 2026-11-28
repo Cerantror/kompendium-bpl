@@ -4,7 +4,7 @@ Treść kompendium (teksty w `src/blocks/`, adnotacje do pytań ULC oraz wygener
 
 Krótko: możesz kopiować, rozpowszechniać i przerabiać kompendium, jeśli podasz autora i link do licencji, nie używasz go komercyjnie, a swoje zmiany udostępniasz na tej samej licencji. Wiążący jest pełny tekst licencji poniżej (oryginał: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode, polskie streszczenie: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pl).
 
-Kod (`scripts/`, `pdf/`, `src/shell_*`) jest na licencji MIT – zob. plik `LICENSE`. Pytania z bazy ULC pochodzą z publicznego pliku Urzędu Lotnictwa Cywilnego i nie są objęte licencją repozytorium.
+Kod (`scripts/`, `pdf/`, `src/shell_*`) jest na licencji MIT – zob. plik `LICENSE`. Pytania (`data/bank.json` poza adnotacjami) nie są objęte licencją repozytorium: pochodzą z publicznych plików Urzędu Lotnictwa Cywilnego, a 72 pytania z działu „Łączność” – spoza tych plików.
 
 ---
 

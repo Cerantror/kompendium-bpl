@@ -50,15 +50,15 @@ Kompendium ma 12 bloków: drogę do licencji BPL, 9 przedmiotów egzaminu ULC, p
 - **Spis „W tym bloku”** pod tytułem – skróty do podrozdziałów.
 - **Ramki** wyróżniają najważniejsze zasady, wzory i przykłady, a ramki „SP-BFN” – to, co dotyczy balonu szkolnego.
 - **„Z bazy ULC – do zapamiętania”** na końcu bloku – fakty, o które pytają pytania z bazy ULC, a które nie mieszczą się w głównym tekście.
-- **Na dole bloku** (w 9 przedmiotach egzaminu; pytania są tylko z bazy ULC):
-  - *20 losowych pytań* – 20 pytań z bazy ULC z tego przedmiotu,
-  - *Wszystkie pytania (N)* – cała baza ULC z tego przedmiotu,
+- **Na dole bloku** (w 9 przedmiotach egzaminu):
+  - *20 losowych pytań* – 20 pytań z bazy z tego przedmiotu,
+  - *Wszystkie pytania (N)* – wszystkie pytania z tego przedmiotu,
   - *Egzamin próbny* – test na czas jak w ULC,
   - *Oznacz blok jako powtórzony* – zaznacza blok w menu (kliknij ponownie, żeby odznaczyć).
 
 ## 5. Quiz – tryb nauki
 
-Wejdź w **Sprawdź się → Quiz i egzamin próbny** i wybierz **Nauka**. Wszystkie pytania pochodzą z bazy ULC. Ustawiasz:
+Wejdź w **Sprawdź się → Quiz i egzamin próbny** i wybierz **Nauka**. Ustawiasz:
 
 | Opcja | Co robi |
 | --- | --- |
@@ -69,6 +69,7 @@ Wejdź w **Sprawdź się → Quiz i egzamin próbny** i wybierz **Nauka**. Wszys
 Po kliknięciu **Zacznij**:
 
 - odpowiedzi są za każdym razem w innej kolejności – ucz się treści, a nie litery,
+- w „Łączności” część pytań dotyczy radiotechniki (numery RT-…) i ma trzy odpowiedzi zamiast czterech,
 - po wyborze od razu widzisz, czy dobrze, i poprawną odpowiedź z klucza ULC,
 - przy złej odpowiedzi pojawia się przycisk **Zobacz wyjaśnienie w kompendium →** (zob. punkt 7),
 - **Następne** przechodzi dalej, **Przerwij** wraca do ustawień.
@@ -87,7 +88,7 @@ Wybierz **Egzamin próbny** i rodzaj egzaminu:
 
 Jak to działa:
 
-- pytania losują się tylko z bazy ULC, a odpowiedzi nie są pokazywane w trakcie,
+- pytania losują się z całej bazy danego przedmiotu, a odpowiedzi nie są pokazywane w trakcie,
 - między pytaniami chodzisz przyciskami **Wstecz** / **Dalej** i możesz zmieniać odpowiedzi,
 - zegar odlicza czas od startu; gdy czas minie, egzamin kończy się sam,
 - **Zakończ i oceń** kończy wcześniej.
@@ -96,7 +97,7 @@ Zaliczenie: **75% w każdym przedmiocie**, tak jak w ULC. Przy egzaminie z kilku
 
 ## 7. Wyjaśnienie w kompendium i powrót do testu
 
-Każde z 906 pytań jest połączone z fragmentem kompendium, który na nie odpowiada.
+Każde z 978 pytań jest połączone z fragmentem kompendium, który na nie odpowiada.
 
 1. Po złej odpowiedzi (albo na liście pomyłek po teście) kliknij **Zobacz wyjaśnienie w kompendium →**.
 2. Kompendium otworzy właściwy blok i podświetli fragment.
@@ -142,8 +143,8 @@ Checklisty w kompendium są pomocą do nauki – w locie obowiązuje instrukcja 
 
 ## 12. Wersja PDF i baza pytań w arkuszu
 
-- [`docs/Kompendium-BPL.pdf`](docs/Kompendium-BPL.pdf) – do druku albo czytania na tablecie: okładka ze spisem treści, wszystkie bloki, kalkulatory jako przykłady obliczeń, a w dodatku cała baza ULC z zaznaczoną poprawną odpowiedzią i adnotacjami.
-- [`docs/baza-pytan-ulc-2025.csv`](docs/baza-pytan-ulc-2025.csv) – baza ULC do otwarcia w Excelu, Numbers albo Arkuszach Google (separator `;`, kodowanie UTF-8). Kolumny: numer, przedmiot, pytanie, odpowiedź poprawna, trzy pozostałe odpowiedzi i adnotacja.
+- [`docs/Kompendium-BPL.pdf`](docs/Kompendium-BPL.pdf) – do druku albo czytania na tablecie: okładka ze spisem treści, wszystkie bloki, kalkulatory jako przykłady obliczeń, a w dodatku cała baza pytań z zaznaczoną poprawną odpowiedzią i adnotacjami.
+- [`docs/baza-pytan-ulc-2025.csv`](docs/baza-pytan-ulc-2025.csv) – baza pytań do otwarcia w Excelu, Numbers albo Arkuszach Google (separator `;`, kodowanie UTF-8). Kolumny: numer, przedmiot, pytanie, odpowiedź poprawna, pozostałe odpowiedzi (trzy albo dwie), adnotacja i źródło pytania.
 
 ## 13. Jak zgłosić błąd
 

@@ -56,11 +56,15 @@
   var counts = {};
   D.bank.forEach(function (q) { counts[q.b] = (counts[q.b] || 0) + 1; });
   var nOld = D.bank.filter(function (q) { return q.adn; }).length;
-  var n2012 = D.bank.filter(function (q) { return q.src === '2012'; }).length;
-  var bsec = '<section class="block on appx" id="dodatek-a" data-title="Baza pytań ULC"><header class="block-head">' +
-    '<p class="eyebrow">Dodatek · oficjalna baza ULC</p><h2>Baza przykładowych pytań ULC</h2>' +
-    '<p class="lead">Wszystkie pytania z bazy (' + D.bank.length + '): ' + (D.bank.length - n2012) + ' z pliku ULC „bpl.pdf” z 4.04.2025' + (n2012 ? ' i ' + n2012 + ' z wcześniejszej listy ULC z 12.10.2012' : '') + ', pogrupowane według przedmiotów. Poprawna odpowiedź według klucza ULC jest pogrubiona i oznaczona ✓. W pliku ULC poprawna jest zawsze pierwsza; tu kolejność odpowiedzi jest przemieszana. ' +
-    'Odpowiedź z klucza ULC jest uznawana za poprawną; przy ' + nOld + ' pytaniach, w których klucz jest nieaktualny lub wątpliwy, pod odpowiedziami jest adnotacja.</p></header>';
+  var nSrc = function (s) { return D.bank.filter(function (q) { return (q.src || '') === s; }).length; };
+  var parts = [nSrc('') + ' z pliku ULC „bpl.pdf” z 4.04.2025'];
+  if (nSrc('2012')) parts.push(nSrc('2012') + ' z wcześniejszej listy ULC z 12.10.2012');
+  if (nSrc('ulc')) parts.push(nSrc('ulc') + ' z numerami ULC spoza obu tych plików');
+  if (nSrc('rt')) parts.push(nSrc('rt') + ' z radiotechniki bez numerów ULC (RT, po trzy odpowiedzi)');
+  var bsec = '<section class="block on appx" id="dodatek-a" data-title="Baza pytań z odpowiedziami"><header class="block-head">' +
+    '<p class="eyebrow">Dodatek · baza pytań</p><h2>Baza pytań z odpowiedziami</h2>' +
+    '<p class="lead">Wszystkie pytania z bazy (' + D.bank.length + '): ' + parts.join(', ') + '. Pytania są pogrupowane według przedmiotów. Poprawna odpowiedź według klucza jest pogrubiona i oznaczona ✓. W pliku ULC poprawna jest zawsze pierwsza; tu kolejność odpowiedzi jest przemieszana. ' +
+    'Odpowiedź z klucza jest uznawana za poprawną; przy ' + nOld + ' pytaniach, w których klucz jest nieaktualny lub wątpliwy, pod odpowiedziami jest adnotacja.</p></header>';
   ORDER.forEach(function (b) {
     var list = D.bank.filter(function (q) { return q.b === b; });
     if (!list.length) return;
@@ -92,8 +96,8 @@
   var cover = '<section class="cover" id="okladka">' +
     '<div class="cv-top"><span class="brand-mark">BPL</span><span class="cv-kick">Kurs pilota balonowego · FBSN</span></div>' +
     '<p class="cv-title">Kompendium pilota balonowego</p>' +
-    '<p class="cv-sub">Materiały z kursu zebrane w jednym miejscu: wszystko do egzaminu teoretycznego BPL w ULC i do praktyki na balonie SP-BFN, z pełną bazą pytań ULC i odpowiedziami.</p>' +
-    '<div class="cv-meta"><span><b>' + (D.bank.length) + '</b> pytań z bazy ULC</span><span><b>12</b> bloków wiedzy</span></div>' +
+    '<p class="cv-sub">Materiały z kursu zebrane w jednym miejscu: wszystko do egzaminu teoretycznego BPL w ULC i do praktyki na balonie SP-BFN, z bazą pytań i odpowiedziami.</p>' +
+    '<div class="cv-meta"><span><b>' + (D.bank.length) + '</b> pytań z odpowiedziami</span><span><b>12</b> bloków wiedzy</span></div>' +
     '<p class="ct-h">Spis treści</p><div class="ct">' + toc + '</div>' +
     '<p class="cv-foot">Wersja z ' + esc((document.getElementById('wersja') || {}).textContent || '') + '. Wersja interaktywna z quizem, egzaminem próbnym, kalkulatorami i checklistami: <a href="https://cerantror.github.io/kompendium-bpl/">cerantror.github.io/kompendium-bpl</a>. Kompendium jest pomocą do nauki – rozstrzygają aktualne przepisy, AIP i instrukcja użytkowania balonu (AFM).</p>' +
     '</section>';
