@@ -2,6 +2,21 @@
 
 Najnowsze zmiany są na górze. Data wersji jest też widoczna na stronie (blok „Kontakt i zgłoszenia”) i na okładce PDF.
 
+## 28.11.2026 – trzy pytania z wcześniejszej listy ULC
+
+Dział „Człowiek – możliwości i ograniczenia” został porównany z wcześniejszą listą pytań ULC (PL(FB), 12.10.2012), która ma w tym dziale 300 pytań. W pliku z 4.04.2025 jest ich 297 – tych samych, bez trzech. Te trzy pytania zostały dodane do bazy:
+
+- **PL040-0170** – „Podczas wykonywania „pętli odwróconej” działa na pilota przeciążenie z wektorem siły zwróconym w kierunku:” – klucz: kończyny dolne – głowa (Gz−).
+- **PL040-0234** – „Szybkość „spalania” (metabolizmu) etanolu u człowieka o masie około 70 kg wynosi przeciętnie:” – klucz: 7 g/godzinę.
+- **PL040-0235** – „Szybkość metabolizmu alkoholu zależy od masy ciała człowieka:” – klucz: prawda i wynosi ok. 10 mg/kg masy ciała na godzinę. Pytanie ma adnotację, bo ta wartość nie zgadza się z kluczem pytania PL040-0234.
+
+Do tego:
+
+- Baza ma teraz 906 pytań (dział „Człowiek”: 300), a adnotację mają 24 pytania.
+- Trzy dodane pytania mają w `data/bank.json` pole `"src": "2012"`; zapis poprawiony tak jak w pozostałych pytaniach (nawiasy, cudzysłowy, spacje).
+- Blok „Człowiek”: dopisane fakty do tych pytań (pętla odwrócona, tempo metabolizmu alkoholu).
+- Strona, PDF i README podają, skąd pochodzą pytania: 903 z pliku z 4.04.2025 i 3 z listy z 2012.
+
 ## 27.11.2026 – tylko pytania z bazy ULC
 
 - Usunięte pytania kontrolne (116 pytań napisanych do kompendium, numery K1–K116). Quiz, egzamin próbny i przyciski pod blokami losują teraz wyłącznie z 903 pytań bazy ULC.
