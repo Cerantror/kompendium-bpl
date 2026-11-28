@@ -1,6 +1,6 @@
 # Kompendium pilota balonowego (BPL)
 
-Interaktywne kompendium do egzaminu teoretycznego na licencję pilota balonowego **BPL** w Urzędzie Lotnictwa Cywilnego. Cała wiedza z 9 przedmiotów egzaminu w jednym miejscu i baza **982 pytań**: 903 z [pliku ULC z 4.04.2025](https://ulc.gov.pl/_download/personel_lotniczy/lke/bpl.pdf), 9 z numerami ULC spoza tego pliku i 70 z radiotechniki z quizem i egzaminem próbnym.
+Interaktywne kompendium do egzaminu teoretycznego na licencję pilota balonowego **BPL** w Urzędzie Lotnictwa Cywilnego. Cała wiedza z 9 przedmiotów egzaminu w jednym miejscu i baza **986 pytań**: 903 z [pliku ULC z 4.04.2025](https://ulc.gov.pl/_download/personel_lotniczy/lke/bpl.pdf), 13 z numerami ULC spoza tego pliku i 70 z radiotechniki z quizem i egzaminem próbnym.
 
 **Strona: [cerantror.github.io/kompendium-bpl](https://cerantror.github.io/kompendium-bpl/)**
 
@@ -10,7 +10,7 @@ Kompendium powstało na podstawie kursu BPL w FBSN i oficjalnej bazy pytań ULC.
 
 - **12 bloków wiedzy**: droga do licencji BPL, 9 przedmiotów egzaminu ULC, praktyka na balonie SP-BFN i ściągawka liczb.
 - **Quiz** w dwóch trybach: nauka (od razu widzisz poprawną odpowiedź i odnośnik do wyjaśnienia) oraz egzamin próbny z liczbą pytań, czasem i progiem 75% jak w ULC.
-- **Jedna baza pytań** – wszystkie 982, w quizie, w egzaminie próbnym i pod każdym blokiem z przedmiotu egzaminu.
+- **Jedna baza pytań** – wszystkie 986, w quizie, w egzaminie próbnym i pod każdym blokiem z przedmiotu egzaminu.
 - **Odnośnik przy każdym pytaniu**: po złej odpowiedzi przechodzisz do fragmentu kompendium, który wyjaśnia pytanie, i jednym kliknięciem wracasz do testu.
 - Kalkulatory, checklisty, tryb jasny i ciemny. Strona to jeden plik HTML – działa też offline.
 - **Wersja PDF** do druku: spis treści, wszystkie bloki i cała baza pytań z odpowiedziami.
@@ -41,12 +41,13 @@ Pytania są zgodne z plikiem ULC `bpl.pdf`: te same numery, ta sama kolejność 
 - sklejone wyrazy i oczywiste literówki, np. „oczyi”, „Prezez ULC”,
 - ukośniki użyte jako nawiasy, proste cudzysłowy, spacje przed dwukropkiem, zakresy liczb bez półpauzy.
 
-Siedem pytań nie pochodzi z pliku z 4.04.2025, tylko z wcześniejszej listy pytań ULC (PL(FB), 12.10.2012); w pliku z 2025 ich nie ma:
+Jedenaście pytań nie pochodzi z pliku z 4.04.2025, tylko z wcześniejszej listy pytań ULC (PL(FB), 12.10.2012); w pliku z 2025 ich nie ma:
 
 - „Człowiek”: PL040-0170, PL040-0234, PL040-0235,
-- „Meteorologia”: PL050-0029, PL050-0041, PL050-0047, PL050-0083.
+- „Meteorologia”: PL050-0029, PL050-0041, PL050-0047, PL050-0083,
+- „Nawigacja”: PL060-0192, PL060-0193, PL060-0194, PL060-0195.
 
-W `data/bank.json` mają pole `"src": "2012"`. Pozostałe numery pytań w tych dwóch działach są w obu plikach te same; tam, gdzie ULC zmienił brzmienie pytania, w bazie jest wersja z 2025.
+W `data/bank.json` mają pole `"src": "2012"`. Pozostałe numery pytań w tych trzech działach są w obu plikach te same; tam, gdzie ULC zmienił brzmienie pytania, w bazie jest wersja z 2025.
 
 Dział „Łączność” ma 72 pytania, których nie ma w żadnym z tych dwóch plików ULC:
 
@@ -75,7 +76,7 @@ src/
   shell_script.js      logika strony: nawigacja, quiz, egzamin próbny, odnośniki, kalkulatory
   blocks/NN_nazwa.html bloki wiedzy – jeden plik = jeden blok
 data/
-  bank.json            982 pytania (pierwsza odpowiedź = poprawna według klucza, adn = adnotacja, src = pytanie spoza pliku ULC z 2025)
+  bank.json            986 pytań (pierwsza odpowiedź = poprawna według klucza, adn = adnotacja, src = pytanie spoza pliku ULC z 2025)
   refs_manual.json     ręczne poprawki odnośników pytanie → fragment tekstu
 scripts/
   link_refs.py         łączy każde pytanie z fragmentem tekstu, który je wyjaśnia
@@ -110,7 +111,7 @@ pip install -r requirements.txt
 python3 scripts/build.py
 ```
 
-Skrypt sprawdza, czy każde z 982 pytań ma odnośnik do tekstu i czy w HTML nie ma powtórzonych identyfikatorów ani pustych kotwic – przy błędzie przerywa budowanie.
+Skrypt sprawdza, czy każde z 986 pytań ma odnośnik do tekstu i czy w HTML nie ma powtórzonych identyfikatorów ani pustych kotwic – przy błędzie przerywa budowanie.
 
 PDF (dodatkowo Node.js 18+):
 

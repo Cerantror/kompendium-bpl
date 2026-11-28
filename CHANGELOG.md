@@ -2,6 +2,16 @@
 
 Najnowsze zmiany są na górze. Data wersji jest też widoczna na stronie (blok „Kontakt i zgłoszenia”) i na okładce PDF.
 
+## 28.11.2026 – Nawigacja: cztery pytania z wcześniejszej listy ULC
+
+Dział „Nawigacja” został porównany z wcześniejszą listą pytań ULC (PL(FB), 12.10.2012), która ma w tym dziale 88 pytań. Plik z 4.04.2025 ma 84 z tych numerów; cztery brakujące zostały dodane do bazy (pole `"src": "2012"`):
+
+- **PL060-0192 do PL060-0195** – w której ćwiartce (NE, NW, SE, SW) leży punkt o współrzędnych λ = ±120°45′, φ = ±23°15′.
+
+Baza ma teraz 986 pytań, a „Nawigacja” – 88. Tekst bloku już zawierał regułę ćwiartek, więc doszły tylko odnośniki.
+
+W tym dziale ULC zmienił w pliku z 2025 brzmienie ponad połowy wspólnych pytań – około 55 z 84 (m.in. „stopy” zamiast „ft”, „deklinacja” zamiast ΔM, doprecyzowane definicje). W bazie zostaje wersja z 2025. Inne liczby albo inny klucz mają trzy pytania: PL060-0017 (inklinacja na południowym biegunie magnetycznym: −90 stopni zamiast 90), PL060-0072 (15 m/s w węzłach: 29 zamiast 30) i PL060-0086 (nowe zadanie: 100 węzłów przez 18 minut = 55 km).
+
 ## 28.11.2026 – Meteorologia: cztery pytania z wcześniejszej listy ULC
 
 Dział „Meteorologia” został porównany z wcześniejszą listą pytań ULC (PL(FB), 12.10.2012), która ma w tym dziale 122 pytania. Plik z 4.04.2025 ma 118 z tych numerów; cztery brakujące zostały dodane do bazy (pole `"src": "2012"`):

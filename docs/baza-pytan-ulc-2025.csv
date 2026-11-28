@@ -770,6 +770,10 @@ PL060-0094;Nawigacja;Z poniższej listy wybierz obiekt orientacyjny punktowy:;Mo
 PL060-0096;Nawigacja;Deklinacja = 2°E, Dewiacja = −3°, KB = 127°. Wartości NKDM i NKDG wynoszą odpowiednio:;124°, 126°;126°, 128°;124°, 124°;126°, 124°;;plik ULC 4.04.2025
 PL060-0097;Nawigacja;Deklinacja = 3°E, NKDM = 188°, KB = 190°. Wartości NKDG i Dewiacji wynoszą odpowiednio;191°, −2°;185°, −2°;194°, +4°;189°, −3°;;plik ULC 4.04.2025
 PL060-0153;Nawigacja;Na mapie w skali 1:10 000 odcinek 20 cm odpowiada rzeczywistej odległości w terenie:;2 km;5 km;10 km;20 km;;plik ULC 4.04.2025
+PL060-0192;Nawigacja;"Punkt o współrzędnych geograficznych: λ = 120°45′; φ = 23°15′ położony jest w ćwiartce:";NE;SE;SW;NW;;lista ULC 12.10.2012
+PL060-0193;Nawigacja;"Punkt o współrzędnych geograficznych: λ = −120°45′; φ = 23°15′ położony jest w ćwiartce:";NW;NE;SW;SE;;lista ULC 12.10.2012
+PL060-0194;Nawigacja;"Punkt o współrzędnych geograficznych: λ = 120°45′; φ = −23°15′ położony jest w ćwiartce:";SE;NE;SW;NW;;lista ULC 12.10.2012
+PL060-0195;Nawigacja;"Punkt o współrzędnych geograficznych: λ = −120°45′; φ = −23°15′ położony jest w ćwiartce:";SW;NE;SE;NW;;lista ULC 12.10.2012
 PL060-0196;Nawigacja;Punkty A i B są oddalone od siebie o 600 m. Na mapie odcinek między nimi ma długość 6 cm. Jaka jest skala tej mapy?;1:10 000;1:150 000;1:20 000;1:100 000;;plik ULC 4.04.2025
 PL060-0245;Nawigacja;Tabele wschodów i zachodów słońca znajdują się w AIP Polska w rozdziale:;GEN;ENR;AD;RAC;;plik ULC 4.04.2025
 PL070-0092;Procedury operacyjne;Eksploatacja balonu powinna być zgodna z:;Instrukcją użytkowania w locie przeznaczoną dla danego egzemplarza balonu;Instrukcją użytkowania w locie przeznaczoną dla danego typu balonu;Z dowolną instrukcją użytkowania w locie, ale przeznaczoną dla balonu o danej objętości powłoki;Z dowolną Instrukcją użytkowania w locie, ale przeznaczoną dla balonu o danej objętości powłoki i maksymalnym ciężarze startowym;;plik ULC 4.04.2025
