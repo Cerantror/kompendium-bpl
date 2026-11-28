@@ -2,6 +2,19 @@
 
 Najnowsze zmiany są na górze. Data wersji jest też widoczna na stronie (blok „Kontakt i zgłoszenia”) i na okładce PDF.
 
+## 28.11.2026 – Meteorologia: cztery pytania z wcześniejszej listy ULC
+
+Dział „Meteorologia” został porównany z wcześniejszą listą pytań ULC (PL(FB), 12.10.2012), która ma w tym dziale 122 pytania. Plik z 4.04.2025 ma 118 z tych numerów; cztery brakujące zostały dodane do bazy (pole `"src": "2012"`):
+
+- **PL050-0029** – front chłodny II rodzaju widać z powietrza z odległości ok. 50 km.
+- **PL050-0041** – masy powietrza polarno-kontynentalne obejmują Polskę najczęściej zimą.
+- **PL050-0047** – mgły o największym zasięgu obszarowym występują w wyżach.
+- **PL050-0083** – prędkość wiatru w prądach strumieniowych przekracza 80 kt.
+
+Baza ma teraz 982 pytania, a „Meteorologia” – 122. Tekst bloku już zawierał te fakty, więc doszły tylko odnośniki.
+
+W pięciu pytaniach (PL050-0074, 0084, 0096, 0123, 0127) ULC zmienił w pliku z 2025 brzmienie pytania albo odpowiedzi; w bazie zostaje wersja z 2025.
+
 ## 28.11.2026 – Łączność: 72 pytania spoza pliku ULC
 
 Do działu „Łączność” doszły 72 pytania, których nie ma w plikach ULC z pytaniami do BPL (ani z 4.04.2025, ani z 12.10.2012). Baza ma teraz 978 pytań, a „Łączność” – 124.

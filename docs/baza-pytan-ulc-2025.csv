@@ -587,6 +587,7 @@ PL050-0025;Meteorologia;Ciśnienie za frontem chłodnym:;Rośnie;Spada;Nie zmien
 PL050-0026;Meteorologia;Cu hum to chmura:;Pięknej pogody;Wypiętrzona;Średnio rozbudowana;Postrzępiona;;plik ULC 4.04.2025
 PL050-0027;Meteorologia;Cyrkulacja powietrza w wyżu na półkuli północnej jest:;Zgodna z ruchem wskazówek zegara z odchyleniem ku ciśnieniu niższemu;Od niżu do wyżu;Od wyżu do niżu;Zgodna z ruchem wskazówek zegara wzdłuż izobar;;plik ULC 4.04.2025
 PL050-0028;Meteorologia;Długotrwała jest mgła:;Adwekcyjna;Radiacyjna;Konwekcyjna;Z wyparowania;;plik ULC 4.04.2025
+PL050-0029;Meteorologia;Front chłodny II rodzaju można zauważyć (będąc w powietrzu, przy dobrej widzialności) wzrokowo z odległości:;Ok. 50 km;400 km;1000 km;2 km;;lista ULC 12.10.2012
 PL050-0031;Meteorologia;Front chłodny przyspieszony przemieszcza się z prędkością:;Około 60–80 km/h;90–100 km/h;5–10 km/h;20–40 km/h;;plik ULC 4.04.2025
 PL050-0032;Meteorologia;Front ciepły przemieszcza się z prędkością:;20–40 km/h;10–15 km/h;5–10 km/h;40–45 km/h;;plik ULC 4.04.2025
 PL050-0033;Meteorologia;Front okluzji powstaje:;Z połączenia frontu chłodnego z ciepłym;Z rozmycia frontu ciepłego;Z rozmycia frontu chłodnego;Ze zbliżania wyżu do niżu;;plik ULC 4.04.2025
@@ -596,9 +597,11 @@ PL050-0036;Meteorologia;Izobary przedstawiają rozkład:;Poziomy rozkład zmian 
 PL050-0037;Meteorologia;Izobary to linie jednakowego ciśnienia na poziomie:;Morza;Ziemi;1 km;2 m;;plik ULC 4.04.2025
 PL050-0039;Meteorologia;Izobary to linie łączące punkty o jednakowym:;Ciśnieniu zredukowanym do średniego poziomu morza;Ciśnieniu na poziomie ziemi;Spadku ciśnienia;Wzroście ciśnienia;;plik ULC 4.04.2025
 PL050-0040;Meteorologia;Kierunek wiatru względem izobar jest:;Odchylony pod kątem około 30° ze skrętem ku ciśnieniu niższemu;Równoległy do izobar;Prostopadły do izobar;Niezwiązany z izobarami;;plik ULC 4.04.2025
+PL050-0041;Meteorologia;Masy powietrza polarno-kontynentalne najczęściej obejmują swym wpływem obszar Polski w okresie:;Zimowym;Późnej jesieni;Lata;Wczesnej jesieni;;lista ULC 12.10.2012
 PL050-0043;Meteorologia;Mgła adwekcyjna powstaje:;Przy napływie ciepłego powietrza;Przy napływie chłodnego powietrza;Wskutek wypromieniowania ciepła;Przy napływie powietrza kontynentalnego;;plik ULC 4.04.2025
 PL050-0045;Meteorologia;Mgła powstaje w wyniku:;Kondensacji pary wodnej;Wzrostu zapylenia;Wzrostu zmętnienia;Zadymienie;;plik ULC 4.04.2025
 PL050-0046;Meteorologia;Mgła radiacyjna powstaje:;W godzinach nocnych;Przed południem;Po południu;W dowolnej porze doby;;plik ULC 4.04.2025
+PL050-0047;Meteorologia;Mgły o największym zasięgu obszarowym występują:;W wyżach;W niżach;W siodłach barycznych;W zatokach niżowych;;lista ULC 12.10.2012
 PL050-0048;Meteorologia;Mgły w niżu powstają:;Po przejściu frontu ciepłego;Przed frontem ciepłym;Po przejściu frontu chłodnego;Nie powstają;;plik ULC 4.04.2025
 PL050-0049;Meteorologia;Na wysokości 400 m nad ziemią ciśnienie jest:;niższe o 50 hPa;niższe o 4 hPa;wyższe o 40 hPa;wyższe o 2,2 hPa;;plik ULC 4.04.2025
 PL050-0050;Meteorologia;Na wysokości około 1,5 km ciśnienie wynosi:;850 hPa;700 hPa;500 hPa;925 hPa;;plik ULC 4.04.2025
@@ -625,6 +628,7 @@ PL050-0078;Meteorologia;Pomiary za pomocą radiosond są wykonywane w głównych
 PL050-0079;Meteorologia;Poryw wiatru jest to nagły wzrost prędkości wiatru przewyższający prędkość średnią o:;5 m/s;10 m/s;3 m/s;5 węzłów;;plik ULC 4.04.2025
 PL050-0081;Meteorologia;Powietrze nagrzane wznosząc się do góry od powierzchni ziemi (suchoadiabatyczny gradient temp.):;Ochładza się o 1°C/100 m;Ochładza się o 0,5°C/100 m;Ogrzewa się o 1°C/100 m;Ogrzewa się o 0,5°C/100 m;;plik ULC 4.04.2025
 PL050-0082;Meteorologia;Prędkość wiatru jest większa w:;Niżu;Obszarze bezgradientowym;Siodle barycznym;Wyżu;;plik ULC 4.04.2025
+PL050-0083;Meteorologia;Prędkość wiatru w prądach strumieniowych przekracza:;80 kt;100 kt;100 m/s;200 km/h;;lista ULC 12.10.2012
 PL050-0084;Meteorologia;Prędkość wiatru, w dolnej atmosferze, wraz z wysokością najczęściej:;Wzrasta;Maleje;Nie zmienia się;Nie wykazuje żadnego związku;;plik ULC 4.04.2025
 PL050-0085;Meteorologia;Przed ciepłym frontem ciśnienie:;maleje;nie zmienia się;wzrasta;początkowo spada a następnie wzrasta;;plik ULC 4.04.2025
 PL050-0086;Meteorologia;Przy froncie ciepłym występują głównie chmury:;Warstwowe;Kłębiaste;Kłębiasto-warstwowe;Tylko pierzaste;;plik ULC 4.04.2025
