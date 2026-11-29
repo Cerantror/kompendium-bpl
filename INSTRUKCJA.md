@@ -71,6 +71,7 @@ Po kliknięciu **Zacznij**:
 - odpowiedzi są za każdym razem w innej kolejności – ucz się treści, a nie litery,
 - w „Łączności” część pytań dotyczy radiotechniki (numery RT-…) i ma trzy odpowiedzi zamiast czterech,
 - pytania z dopiskiem „/2012” w numerze (w „Prawie lotniczym”) pochodzą z wcześniejszej listy ULC; jeśli opisują dawne przepisy, mówi o tym adnotacja,
+- pytania o numerach TEST-… pochodzą z papierowego testu z bazy pytań ULC; klucza ULC do nich nie ma, więc poprawną odpowiedź ustalono na podstawie przepisów – przypomina o tym adnotacja po odpowiedzi,
 - po wyborze od razu widzisz, czy dobrze, i poprawną odpowiedź z klucza ULC,
 - przy złej odpowiedzi pojawia się przycisk **Zobacz wyjaśnienie w kompendium →** (zob. punkt 7),
 - **Następne** przechodzi dalej, **Przerwij** wraca do ustawień.
@@ -98,7 +99,7 @@ Zaliczenie: **75% w każdym przedmiocie**, tak jak w ULC. Przy egzaminie z kilku
 
 ## 7. Wyjaśnienie w kompendium i powrót do testu
 
-Każde z 1020 pytań jest połączone z fragmentem kompendium, który na nie odpowiada.
+Każde z 1069 pytań jest połączone z fragmentem kompendium, który na nie odpowiada.
 
 1. Po złej odpowiedzi (albo na liście pomyłek po teście) kliknij **Zobacz wyjaśnienie w kompendium →**.
 2. Kompendium otworzy właściwy blok i podświetli fragment.

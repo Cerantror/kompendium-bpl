@@ -13,13 +13,24 @@ P = lambda *a: os.path.join(ROOT, *a)
 read = lambda *a: io.open(P(*a), encoding='utf-8').read()
 
 SOURCES = {None: 'plik ULC 4.04.2025', '2012': 'lista ULC 12.10.2012', 'ulc': 'numer ULC, spoza list BPL',
-           'rt': 'radiotechnika, bez numeru ULC'}  # pole src w data/bank.json → kolumna „Źródło” w CSV
+           'rt': 'radiotechnika, bez numeru ULC',
+           'test': 'test papierowy z bazy pytań ULC, bez numeru; klucz niepotwierdzony przez ULC'}
+# ↑ pole src w data/bank.json → kolumna „Źródło” w CSV
 SUBJECTS = {  # prefiks numeru pytania ULC → przedmiot egzaminu
     'PL010': 'Prawo lotnicze', 'PL024': 'Ogólna wiedza o SP', 'PL030': 'Wykonanie i planowanie lotu',
     'PL040': 'Człowiek', 'PL050': 'Meteorologia', 'PL060': 'Nawigacja', 'PL070': 'Procedury operacyjne',
     'PL080': 'Zasady lotu', 'PL090': 'Łączność', 'PL100': 'Procedury operacyjne',
     'RT': 'Łączność',  # pytania z radiotechniki bez numeru ULC (RT-01…)
 }
+BLOCK_SUBJECTS = {  # pytania TEST-… nie mają numeru ULC – przedmiot wynika z bloku (pole b)
+    'prawo': 'Prawo lotnicze', 'wiedza': 'Ogólna wiedza o SP', 'planowanie': 'Wykonanie i planowanie lotu',
+    'meteo': 'Meteorologia', 'nawigacja': 'Nawigacja', 'procedury': 'Procedury operacyjne',
+}
+
+
+def subject(q):
+    prefix = q['id'].split('-')[0]
+    return SUBJECTS[prefix] if prefix in SUBJECTS else BLOCK_SUBJECTS[q['b']]
 
 
 def build_page():
@@ -67,8 +78,8 @@ def export_csv():
         w = csv.writer(f, delimiter=';', lineterminator='\r\n')
         w.writerow(['Numer', 'Przedmiot', 'Pytanie', 'Odpowiedź poprawna (ODP1)', 'ODP2', 'ODP3', 'ODP4', 'Adnotacja', 'Źródło'])
         for q in bank:
-            answers = (q['a'] + [''])[:4]  # pytania z radiotechniki mają trzy odpowiedzi
-            w.writerow([q['id'], SUBJECTS[q['id'].split('-')[0]], q['q']] + answers + [q.get('adn', ''), SOURCES[q.get('src')]])
+            answers = (q['a'] + [''])[:4]  # część pytań (radiotechnika, test) ma trzy odpowiedzi
+            w.writerow([q['id'], subject(q), q['q']] + answers + [q.get('adn', ''), SOURCES[q.get('src')]])
     print('CSV: %d pytań, %d z adnotacją' % (len(bank), sum(1 for q in bank if q.get('adn'))))
 
 

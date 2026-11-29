@@ -61,10 +61,11 @@
   if (nSrc('2012')) parts.push(nSrc('2012') + ' z wcześniejszej listy ULC z 12.10.2012');
   if (nSrc('ulc')) parts.push(nSrc('ulc') + ' z numerami ULC spoza obu tych plików');
   if (nSrc('rt')) parts.push(nSrc('rt') + ' z radiotechniki bez numerów ULC (RT, po trzy odpowiedzi)');
+  if (nSrc('test')) parts.push(nSrc('test') + ' z papierowego testu z bazy pytań ULC, bez numerów i bez klucza ULC (TEST)');
   var bsec = '<section class="block on appx" id="dodatek-a" data-title="Baza pytań z odpowiedziami"><header class="block-head">' +
     '<p class="eyebrow">Dodatek · baza pytań</p><h2>Baza pytań z odpowiedziami</h2>' +
     '<p class="lead">Wszystkie pytania z bazy (' + D.bank.length + '): ' + parts.join(', ') + '. Pytania są pogrupowane według przedmiotów. Poprawna odpowiedź według klucza jest pogrubiona i oznaczona ✓. W pliku ULC poprawna jest zawsze pierwsza; tu kolejność odpowiedzi jest przemieszana. ' +
-    'Odpowiedź z klucza jest uznawana za poprawną; przy ' + nOld + ' pytaniach, w których klucz jest nieaktualny lub wątpliwy, pod odpowiedziami jest adnotacja.</p></header>';
+    'Odpowiedź z klucza jest uznawana za poprawną; przy ' + nOld + ' pytaniach, w których klucz jest nieaktualny, wątpliwy albo niepotwierdzony przez ULC, pod odpowiedziami jest adnotacja.</p></header>';
   ORDER.forEach(function (b) {
     var list = D.bank.filter(function (q) { return q.b === b; });
     if (!list.length) return;

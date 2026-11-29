@@ -2,6 +2,23 @@
 
 Najnowsze zmiany są na górze. Data wersji jest też widoczna na stronie (blok „Kontakt i zgłoszenia”) i na okładce PDF.
 
+## 29.11.2026 – 49 pytań z papierowego testu
+
+Baza została porównana z papierowym testem ułożonym z bazy pytań ULC: 96 pytań z ośmiu przedmiotów, po 12 z każdego (bez „Łączności”). 47 pytań było już w bazie, w tym wszystkie z „Człowieka” i „Zasad lotu”. Pozostałych nie ma ani w pliku ULC z 4.04.2025, ani na liście z 2012:
+
+- 37 pytań nie było w bazie wcale,
+- 12 miało w bazie tylko odpowiednik – inne pytanie o to samo.
+
+**Wszystkie 49 zostały dodane** z numerami TEST-01 do TEST-49 (pole `"src": "test"`): „Prawo lotnicze” 4, „Ogólna wiedza o statku powietrznym” 12, „Wykonanie i planowanie lotu” 12, „Meteorologia” 5, „Nawigacja” 8, „Procedury operacyjne” 8.
+
+- **Klucz nie pochodzi z ULC.** Na arkuszu były tylko odpowiedzi osoby zdającej, więc poprawną odpowiedź ustalono na podstawie przepisów (Part-BOP z AMC i GM, Part-ML, SERA, Prawo lotnicze) i treści kompendium. Każde z tych pytań ma o tym adnotację.
+- TEST-44 (symulowanie sytuacji awaryjnych z pasażerami): za poprawną przyjęta jest odpowiedź zgodna z BOP.BAS.160 – dozwolone tylko w lotach niezarobkowych, gdy pasażerowie zostali poinformowani i się zgodzili. Starsze pytanie ULC PL070-0108 uznaje takie symulowanie za niedopuszczalne; mówi o tym adnotacja.
+- TEST-15 (obsługa pilota-właściciela): poprawna jest wymiana O-ringów na wylocie zaworu fazy ciekłej butli, zgodnie z listą czynności w AMC do Part-ML. W bloku „Ogólna wiedza o statku powietrznym” poprawiony przykład czynności pilota-właściciela: zamiast wymiany prefabrykowanych przewodów paliwowych (ta pozycja dotyczy silników sterowców) jest wymiana O-ringów.
+- Baza ma teraz 1069 pytań; adnotację ma 86.
+- Sześć bloków ma nową część „Pytania z testu – spoza plików ULC” z faktami do tych pytań.
+- CSV: w kolumnie „Źródło” nowa wartość dla pytań z testu; przedmiot tych pytań wynika z bloku.
+- PDF: wstęp do dodatku z bazą pytań podaje liczbę pytań z testu.
+
 ## 28.11.2026 – Prawo lotnicze: 34 pytania z listy ULC z 2012
 
 Dział „Prawo lotnicze” został porównany z wcześniejszą listą pytań ULC (PL(FB), 12.10.2012), która ma w tym dziale 186 pytań. Wszystkie te numery są w pliku z 4.04.2025 (który ma jeszcze 21 nowych), ale ULC przerobił 99 z nich:

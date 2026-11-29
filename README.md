@@ -1,6 +1,6 @@
 # Kompendium pilota balonowego (BPL)
 
-Interaktywne kompendium do egzaminu teoretycznego na licencję pilota balonowego **BPL** w Urzędzie Lotnictwa Cywilnego. Cała wiedza z 9 przedmiotów egzaminu w jednym miejscu i baza **1020 pytań**: 903 z [pliku ULC z 4.04.2025](https://ulc.gov.pl/_download/personel_lotniczy/lke/bpl.pdf), 47 z numerami ULC spoza tego pliku i 70 z radiotechniki z quizem i egzaminem próbnym.
+Interaktywne kompendium do egzaminu teoretycznego na licencję pilota balonowego **BPL** w Urzędzie Lotnictwa Cywilnego. Cała wiedza z 9 przedmiotów egzaminu w jednym miejscu i baza **1069 pytań**: 903 z [pliku ULC z 4.04.2025](https://ulc.gov.pl/_download/personel_lotniczy/lke/bpl.pdf), 47 z numerami ULC spoza tego pliku, 70 z radiotechniki i 49 z papierowego testu – z quizem i egzaminem próbnym.
 
 **Strona: [cerantror.github.io/kompendium-bpl](https://cerantror.github.io/kompendium-bpl/)**
 
@@ -10,7 +10,7 @@ Kompendium powstało na podstawie kursu BPL w FBSN i oficjalnej bazy pytań ULC.
 
 - **12 bloków wiedzy**: droga do licencji BPL, 9 przedmiotów egzaminu ULC, praktyka na balonie SP-BFN i ściągawka liczb.
 - **Quiz** w dwóch trybach: nauka (od razu widzisz poprawną odpowiedź i odnośnik do wyjaśnienia) oraz egzamin próbny z liczbą pytań, czasem i progiem 75% jak w ULC.
-- **Jedna baza pytań** – wszystkie 1020, w quizie, w egzaminie próbnym i pod każdym blokiem z przedmiotu egzaminu.
+- **Jedna baza pytań** – wszystkie 1069, w quizie, w egzaminie próbnym i pod każdym blokiem z przedmiotu egzaminu.
 - **Odnośnik przy każdym pytaniu**: po złej odpowiedzi przechodzisz do fragmentu kompendium, który wyjaśnia pytanie, i jednym kliknięciem wracasz do testu.
 - Kalkulatory, checklisty, tryb jasny i ciemny. Strona to jeden plik HTML – działa też offline.
 - **Wersja PDF** do druku: spis treści, wszystkie bloki i cała baza pytań z odpowiedziami.
@@ -58,6 +58,17 @@ Dział „Łączność” ma 72 pytania, których nie ma w żadnym z tych dwóch
 
 Te pytania są w tej samej puli co pytania ULC z „Łączności”, więc losuje je też egzamin próbny.
 
+49 pytań o numerach TEST-01 do TEST-49 pochodzi z papierowego testu ułożonego z bazy pytań ULC (96 pytań z ośmiu przedmiotów, bez „Łączności”). 47 pytań z tego testu było już w bazie. Dodane zostały te, których nie ma w żadnym z dwóch plików ULC (37), i te, które w bazie mają tylko odpowiednik o innym brzmieniu (12):
+
+- „Prawo lotnicze”: TEST-01 do TEST-04,
+- „Ogólna wiedza o statku powietrznym”: TEST-05 do TEST-16,
+- „Wykonanie i planowanie lotu”: TEST-17 do TEST-28,
+- „Meteorologia”: TEST-29 do TEST-33,
+- „Nawigacja”: TEST-34 do TEST-41,
+- „Procedury operacyjne”: TEST-42 do TEST-49.
+
+Te pytania nie mają numerów ULC i **nie mają klucza ULC** – na arkuszu były tylko odpowiedzi osoby zdającej. Poprawną odpowiedź ustalono na podstawie przepisów (Part-BOP z AMC i GM, Part-ML, SERA, Prawo lotnicze) i treści kompendium. Każde z nich ma o tym adnotację i pole `"src": "test"`; część ma trzy odpowiedzi. Egzamin próbny losuje je razem z pytaniami ULC z tego samego przedmiotu.
+
 Opis poprawek: [CHANGELOG.md](CHANGELOG.md).
 
 ## Zgłaszanie błędów i pomysłów
@@ -78,7 +89,7 @@ src/
   shell_script.js      logika strony: nawigacja, quiz, egzamin próbny, odnośniki, kalkulatory
   blocks/NN_nazwa.html bloki wiedzy – jeden plik = jeden blok
 data/
-  bank.json            1020 pytań (pierwsza odpowiedź = poprawna według klucza, adn = adnotacja, src = pytanie spoza pliku ULC z 2025)
+  bank.json            1069 pytań (pierwsza odpowiedź = poprawna według klucza, adn = adnotacja, src = pytanie spoza pliku ULC z 2025)
   refs_manual.json     ręczne poprawki odnośników pytanie → fragment tekstu
 scripts/
   link_refs.py         łączy każde pytanie z fragmentem tekstu, który je wyjaśnia
@@ -113,7 +124,7 @@ pip install -r requirements.txt
 python3 scripts/build.py
 ```
 
-Skrypt sprawdza, czy każde z 1020 pytań ma odnośnik do tekstu i czy w HTML nie ma powtórzonych identyfikatorów ani pustych kotwic – przy błędzie przerywa budowanie.
+Skrypt sprawdza, czy każde z 1069 pytań ma odnośnik do tekstu i czy w HTML nie ma powtórzonych identyfikatorów ani pustych kotwic – przy błędzie przerywa budowanie.
 
 PDF (dodatkowo Node.js 18+):
 
@@ -127,7 +138,7 @@ python3 scripts/build_pdf.py
 
 - **Treść kompendium** (`src/blocks/`, adnotacje oraz strona i PDF w `docs/`) – [CC BY-NC-SA 4.0](LICENSE-CONTENT.md): możesz kopiować i przerabiać z podaniem autora, niekomercyjnie i na tych samych warunkach.
 - **Kod** (`scripts/`, `pdf/`, `src/shell_*`) – [MIT](LICENSE).
-- **Pytania** (`data/bank.json` poza adnotacjami) nie są objęte licencją repozytorium: pochodzą z publicznych plików Urzędu Lotnictwa Cywilnego, a 72 pytania z działu „Łączność” – spoza tych plików.
+- **Pytania** (`data/bank.json` poza adnotacjami) nie są objęte licencją repozytorium: pochodzą z publicznych plików Urzędu Lotnictwa Cywilnego, a 72 pytania z działu „Łączność” i 49 pytań z testu (TEST-…) – spoza tych plików.
 
 ## Zastrzeżenie
 
